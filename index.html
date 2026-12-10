@@ -130,18 +130,19 @@ body:not(.v-day) .intro{display:none}
 .sec h3::before{content:"";width:22px;height:22px;flex:none;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22none%22%20stroke%3D%22%23f5f0e4%22%20stroke-width%3D%221.4%22/%3E%3Cpolygon%20points%3D%2212.00%2C6.50%2013.61%2C8.11%2015.89%2C8.11%2015.89%2C10.39%2017.50%2C12.00%2015.89%2C13.61%2015.89%2C15.89%2013.61%2C15.89%2012.00%2C17.50%2010.39%2C15.89%208.11%2C15.89%208.11%2C13.61%206.50%2C12.00%208.11%2C10.39%208.11%2C8.11%2010.39%2C8.11%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
 .sec span{font-size:13px;opacity:.9}
 .list{display:grid;gap:10px}
-.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:var(--paper);border:1px solid transparent;border-radius:20px;padding:4px;text-align:start;width:100%;min-height:72px;transition:border-color .2s}
+.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--paper);border:1px solid transparent;border-radius:20px;padding:4px;text-align:start;width:100%;min-height:72px;transition:border-color .2s}
 .ckb{border:0;background:none;width:60px;height:64px;display:grid;place-items:center;border-radius:16px;padding:0}
 .ckb:active .ck{transform:scale(.88)}
 .ckb .ck{transition:transform .15s}
 .it.done .ckb .ck{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.18) rotate(22deg)}}
-.ib{border:0;background:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;padding:8px 10px;min-height:64px;border-radius:16px;width:100%}
+.ib{border:0;background:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:start;padding:8px 10px;min-height:64px;border-radius:16px;width:100%}
 .ckb:focus-visible,.ib:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
 .ref .it{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:12px 14px}
-.dbtn{margin:0 10px 10px;min-height:48px;border-radius:14px;border:2px solid var(--deep);background:var(--soft);color:var(--deep);font:600 15px "Readex Pro",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px}
-.dbtn .bx{width:24px;height:24px;border:2px solid var(--deep);border-radius:7px;display:grid;place-items:center;background:var(--paper);flex:none}
-.dbtn .bx svg{width:16px;height:16px;opacity:0}
+.dbtn{margin-inline-end:8px;height:36px;border-radius:11px;border:1.5px solid var(--deep);background:var(--soft);color:var(--deep);font:600 12.5px "Readex Pro",sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;white-space:nowrap}
+.dbtn .bx{width:17px;height:17px;border:1.5px solid var(--deep);border-radius:5px;display:grid;place-items:center;background:var(--paper);flex:none}
+.dbtn .bx svg{width:12px;height:12px;opacity:0}
+@media(max-width:600px){.ib .ck{width:36px;height:36px}.ib{gap:8px;padding:8px 8px}}
 .dbtn:active{transform:scale(.98)}
 .dbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .done>.dbtn{background:var(--deep);color:var(--paper)}
@@ -164,14 +165,14 @@ body:not(.v-day) .intro{display:none}
 </style>
 <section class="view on" id="v-day">
 <div class="sec"><h3>أعمال اليوم</h3><span id="dCount"></span></div>
-<p class="hint"><i></i>عند إتمام أيّ عمل اضغط مربّع «أتممت العمل» تحته</p>
+<p class="hint"><i></i>عند إتمام أيّ عمل اضغط «أتممت» بجانبه</p>
 <div class="list" id="dayList"></div>
 <div id="friBox"></div>
 </section>
 
 <style>
 .tl{display:grid;gap:12px}
-.ev{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:var(--paper);border:1px solid transparent;border-radius:22px;padding:4px;width:100%}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--paper);border:1px solid transparent;border-radius:22px;padding:4px;width:100%}
 .ev.done .ckb .ck{animation:pop .35s}
 .evb{border:0;background:none;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;text-align:start;padding:10px;border-radius:18px;width:100%}
 .ev .dn{border-radius:32px 32px 12px 12px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;align-content:center;padding:8px 0;color:var(--deep)}
@@ -186,7 +187,7 @@ body:not(.v-day) .intro{display:none}
 </style>
 <section class="view" id="v-special">
 <div class="sec"><h3>الأعمال الخاصة</h3><span>الليالي البيض · النصف · المبعث</span></div>
-<p class="hint"><i></i>عند إتمام أعمال المناسبة اضغط «أتممت العمل»، أو افتحها لتعليم كلّ خطوة</p>
+<p class="hint"><i></i>عند إتمام أعمال المناسبة اضغط «أتممت»، أو افتحها لتعليم كلّ خطوة</p>
 <div class="tl" id="evList"></div>
 </section>
 
@@ -391,7 +392,7 @@ let sel = curDay || 1;
 const OCC = R.occasions || [];
 const OKN = {b:'ولادة', s:'شهادة · وفاة', e:'مناسبة'};
 const OIC = {b:'<svg viewBox="0 0 24 24"><path d="M12 3l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5L4.9 8.2l5-.6z"/></svg>', s:'<svg viewBox="0 0 24 24"><path d="M12 3c1.6 2 2.2 3.3 2.2 4.4a2.2 2.2 0 0 1-4.4 0C9.8 6.3 10.4 5 12 3z"/><rect x="8.5" y="11" width="7" height="10" rx="1.5"/></svg>', e:'<svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M8.5 10h7M8.5 14h5"/></svg>'};
-const DBX = (done, label) => `<span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${done ? 'تمّ العمل — تقبّل الله' : 'أتممت العمل'}`;
+const DBX = (done, label) => `<span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${done ? 'تمّ' : 'أتممت'}`;
 const occOf = d => OCC.filter(o => o.d === d);
 const occHTML = o => `<div class="oc"><span class="oi ${o.k}" title="${OKN[o.k]}">${OIC[o.k]}</span><p>${esc(o.t)}</p></div>`;
 
@@ -449,10 +450,10 @@ function partsLabel(it, d) {
   return it.parts.map(p => { const v = (S.d[d] || {})[it.id + '.' + p.k]; return p.c ? `${p.l} ${ar(v || 0)}/${ar(p.c)}` : (v ? '✓ ' : '') + p.l; }).join(' · ');
 }
 function renderList() {
-  $('#dayList').innerHTML = R.daily.map(it => { const f = itemFrac(it, sel); return `<div class="it${f >= 1 ? ' done' : ''}"><button class="ib" data-it="${it.id}">${ckHTML(f)}<span><b><span class="num">${it.n}</span>${esc(it.t)}</b><small>${esc(it.parts.length > 1 || it.parts[0].c ? partsLabel(it, sel) : it.s)}</small></span><span class="go">‹</span></button><button class="dbtn" data-qk="${it.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(it.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
+  $('#dayList').innerHTML = R.daily.map(it => { const f = itemFrac(it, sel); return `<div class="it${f >= 1 ? ' done' : ''}"><button class="ib" data-it="${it.id}">${ckHTML(f)}<span><b><span class="num">${it.n}</span>${esc(it.t)}</b><small>${esc(it.parts.length > 1 || it.parts[0].c ? partsLabel(it, sel) : it.s)}</small></span></button><button class="dbtn" data-qk="${it.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(it.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
   $('#dCount').textContent = ar(R.daily.filter(it => itemDone(it, sel)).length) + ' / ' + ar(R.daily.length);
   const fr = wd(sel) === 5;
-  $('#friBox').innerHTML = fr ? `<div class="sec" style="margin-top:20px"><h3>عمل يوم الجمعة</h3><span>${esc(gName(sel))}</span></div><div class="list"><div class="it${S.fr[sel] ? ' done' : ''}"><button class="ib" data-fr="1">${ckHTML(S.fr[sel] ? 1 : 0)}<span><b><span class="num">١٠</span>صلاة يوم الجمعة</b><small>${esc(R.friday.s)}</small></span><span class="go">‹</span></button><button class="dbtn" data-qf="1" aria-pressed="${!!S.fr[sel]}">${DBX(!!S.fr[sel])}</button></div></div>` : '';
+  $('#friBox').innerHTML = fr ? `<div class="sec" style="margin-top:20px"><h3>عمل يوم الجمعة</h3><span>${esc(gName(sel))}</span></div><div class="list"><div class="it${S.fr[sel] ? ' done' : ''}"><button class="ib" data-fr="1">${ckHTML(S.fr[sel] ? 1 : 0)}<span><b><span class="num">١٠</span>صلاة يوم الجمعة</b><small>${esc(R.friday.s)}</small></span></button><button class="dbtn" data-qf="1" aria-pressed="${!!S.fr[sel]}">${DBX(!!S.fr[sel])}</button></div></div>` : '';
 }
 function renderEvents() {
   $('#evList').innerHTML = R.special.map(ev => { const e = evDay(ev); const now = ev.id === 'bid' ? (sel >= 13 && sel <= 15) : e.d === sel; const f = evFrac(ev); const n = ev.when === 'raghaib' ? firstFri() : (ev.night || ev.day);
