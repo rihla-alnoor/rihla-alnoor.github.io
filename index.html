@@ -254,13 +254,12 @@ body:not(.v-day) .intro{display:none}
 </style>
 <section class="view" id="v-month">
 <div class="sec"><h3>خريطة الشهر</h3><span id="mSum"></span></div>
-<p id="gspan" style="margin:-4px 4px 10px;color:var(--cream);font-size:13px"></p>
 <div class="map" id="map"></div>
 <div class="sec" style="margin-top:26px"><h3>مناسبات شهر رجب</h3><span>اضغط لفتح اليوم</span></div>
 <div class="olist" id="olist"></div>
 <div class="stats" id="stats"></div>
 <div class="set">
-<div class="row"><p>بداية الشهر: الجمعة ١١ ديسمبر. عدّلها يومًا إن اختلفت الرؤية في بلدك</p><div class="seg"><button id="offM" aria-label="يوم أقل">−</button><output id="offV">٠</output><button id="offP" aria-label="يوم أكثر">+</button></div></div>
+<div class="row"><p>بداية الشهر: الجمعة ١ رجب. عدّلها يومًا إن اختلفت الرؤية في بلدك</p><div class="seg"><button id="offM" aria-label="يوم أقل">−</button><output id="offV">٠</output><button id="offP" aria-label="يوم أكثر">+</button></div></div>
 <div class="row"><p>حجم خطّ الأدعية</p><div class="seg"><button id="fsM" aria-label="تصغير">أ−</button><output id="fsV">١٠٠٪</output><button id="fsP" aria-label="تكبير">أ+</button></div></div>
 <div class="row"><p>نسخة احتياطية من تقدّمك (انسخها والصقها في جهاز آخر)</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkCopy">نسخ</button><button class="btn" id="bkPaste">استيراد</button></div></div>
 <div class="row"><p>مسح جميع العلامات والعدّادات</p><button class="btn warn" id="reset">إعادة الضبط</button></div>
@@ -385,7 +384,7 @@ calc();
 const dateOf = d => addD(start, d - 1);
 const wd = d => dateOf(d).getDay();
 const wName = d => dateOf(d).toLocaleDateString('ar-EG', {weekday:'long'});
-const gName = d => dateOf(d).toLocaleDateString('ar-EG', {day:'numeric', month:'long'});
+const gName = d => d >= 1 ? ar(d) + ' رجب' : 'آخر جمادى الآخرة';
 const fridays = () => { const a = []; for (let d = 1; d <= 30; d++) if (wd(d) === 5) a.push(d); return a; };
 const firstFri = () => fridays()[0];
 const firstThu = () => { for (let d = 1; d <= 7; d++) if (wd(d) === 4) return d; };
@@ -466,10 +465,9 @@ function renderAll() {
 }
 function renderMonth() {
   const fr = fridays();
-  $('#gspan').textContent = 'من ' + wName(1) + ' ' + dateOf(1).toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}) + ' إلى ' + wName(30) + ' ' + dateOf(30).toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}) + ' — الرقم الصغير تحت كلّ يوم هو التاريخ الميلادي';
   const WK = ['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
   const lead = (wd(1) + 1) % 7;
-  $('#map').innerHTML = WK.map((w, i) => `<div class="wk${i === 6 ? ' fr' : ''}">${w}</div>`).join('') + '<div></div>'.repeat(lead) + Array.from({length:30}, (_, i) => { const d = i + 1, p = dayPct(d); return `<div class="mcw"><button class="mc${p >= 1 ? ' full' : ''}${d >= 13 && d <= 15 && p < 1 ? ' bid' : ''}${fr.includes(d) ? ' fri' : ''}${d === curDay ? ' now' : ''}" style="--p:${p * 100}%" data-go="${d}" aria-label="${esc(wName(d))} ${d} رجب"><span>${ar(d)}</span>${occOf(d).length ? '<span class="od"></span>' : ''}</button><small>${dateOf(d).toLocaleDateString('ar-EG', {day:'numeric'})}</small></div>`; }).join('');
+  $('#map').innerHTML = WK.map((w, i) => `<div class="wk${i === 6 ? ' fr' : ''}">${w}</div>`).join('') + '<div></div>'.repeat(lead) + Array.from({length:30}, (_, i) => { const d = i + 1, p = dayPct(d); return `<div class="mcw"><button class="mc${p >= 1 ? ' full' : ''}${d >= 13 && d <= 15 && p < 1 ? ' bid' : ''}${fr.includes(d) ? ' fri' : ''}${d === curDay ? ' now' : ''}" style="--p:${p * 100}%" data-go="${d}" aria-label="${esc(wName(d))} ${d} رجب"><span>${ar(d)}</span>${occOf(d).length ? '<span class="od"></span>' : ''}</button></div>`; }).join('');
   $('#olist').innerHTML = OCC.map(o => `<button class="orow${o.d === curDay ? ' now' : ''}" data-go="${o.d}"><span class="od2"><b>${ar(o.d)}</b><i>رجب</i></span><span class="oi ${o.k}" title="${OKN[o.k]}">${OIC[o.k]}</span><p>${esc(o.t)}<small style="display:block;color:var(--mute);font-size:13px">${esc(wName(o.d) + ' ' + gName(o.d))}</small></p></button>`).join('');
   let full = 0, fast = 0, salat = 0; for (let d = 1; d <= 30; d++) { if (dayPct(d) >= 1) full++; if ((S.d[d] || {})['fast.f']) fast++; if ((S.d[d] || {})['salat.p']) salat++; }
   $('#mSum').textContent = 'تمّ برنامج ' + ar(full) + ' من ٣٠ يومًا';
