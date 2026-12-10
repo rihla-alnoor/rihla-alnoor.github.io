@@ -144,16 +144,20 @@ body:not(.v-day) .intro{display:none}
 .ck{width:44px;height:44px;display:grid;place-items:center;flex:none;position:relative;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22none%22%20stroke%3D%22%237d8ea6%22%20stroke-width%3D%221.3%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%237d8ea6%22%20stroke-width%3D%22.8%22%20opacity%3D%22.6%22/%3E%3C/svg%3E")}
 .ck svg{width:22px;height:22px;opacity:0;transform:scale(.6);transition:.25s}
 .ck .pc{position:absolute;inset:0;width:44px;height:44px;opacity:1;transform:rotate(-90deg)}
-.it.done .ck,.ev.done .ck{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22%234a6182%22/%3E%3Cpolygon%20points%3D%2212.00%2C7.00%2013.46%2C8.46%2015.54%2C8.46%2015.54%2C10.54%2017.00%2C12.00%2015.54%2C13.46%2015.54%2C15.54%2013.46%2C15.54%2012.00%2C17.00%2010.54%2C15.54%208.46%2C15.54%208.46%2C13.46%207.00%2C12.00%208.46%2C10.54%208.46%2C8.46%2010.54%2C8.46%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
+.it.done .ck,.ev.done .ck{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22%235bb5e3%22/%3E%3Cpolygon%20points%3D%2212.00%2C7.00%2013.46%2C8.46%2015.54%2C8.46%2015.54%2C10.54%2017.00%2C12.00%2015.54%2C13.46%2015.54%2C15.54%2013.46%2C15.54%2012.00%2C17.00%2010.54%2C15.54%208.46%2C15.54%208.46%2C13.46%207.00%2C12.00%208.46%2C10.54%208.46%2C8.46%2010.54%2C8.46%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E")}
 .it.done .ck .pc{display:none}
 .it b{display:block;font-weight:600;font-size:16px;line-height:1.35}
 .it small{color:var(--mute);font-size:13px}
 .it .go{color:var(--mute);font-size:13px;white-space:nowrap}
-.it.done b{color:var(--deep)}
+.it.done{background:light-dark(#e3f2fb,#29465a);border-color:light-dark(#b9e0f5,#3d6a85)}
+.it.done b{color:light-dark(#2b86b5,#9fd6f2)}
+.hint{display:flex;align-items:center;gap:8px;margin:-4px 2px 14px;color:var(--cream);font-size:14px;line-height:1.5}
+.hint i{width:24px;height:24px;flex:none;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22%235bb5e3%22/%3E%3Cpolygon%20points%3D%2212.00%2C7.00%2013.46%2C8.46%2015.54%2C8.46%2015.54%2C10.54%2017.00%2C12.00%2015.54%2C13.46%2015.54%2C15.54%2013.46%2C15.54%2012.00%2C17.00%2010.54%2C15.54%208.46%2C15.54%208.46%2C13.46%207.00%2C12.00%208.46%2C10.54%208.46%2C8.46%2010.54%2C8.46%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E")}
 .num{font-family:Mirza,serif;color:var(--sky);font-size:17px;margin-inline-end:6px}
 </style>
 <section class="view on" id="v-day">
 <div class="sec"><h3>أعمال اليوم</h3><span id="dCount"></span></div>
+<p class="hint"><i></i>عند إتمام أيّ عمل اضغط النجمة بجانبه فتصير زرقاء</p>
 <div class="list" id="dayList"></div>
 <div id="friBox"></div>
 </section>
@@ -175,6 +179,7 @@ body:not(.v-day) .intro{display:none}
 </style>
 <section class="view" id="v-special">
 <div class="sec"><h3>الأعمال الخاصة</h3><span>الليالي البيض · النصف · المبعث</span></div>
+<p class="hint"><i></i>عند إتمام أعمال المناسبة اضغط النجمة، أو افتحها لتعليم كلّ خطوة</p>
 <div class="tl" id="evList"></div>
 </section>
 
@@ -313,7 +318,7 @@ body:not(.v-day) .intro{display:none}
 .steps button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-height:56px;line-height:1.6;font-size:15px}
 .steps .ck{width:32px;height:32px}
 .steps .ck svg{display:none}
-.steps button.done .ck{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22%234a6182%22/%3E%3Cpolygon%20points%3D%2212.00%2C7.00%2013.46%2C8.46%2015.54%2C8.46%2015.54%2C10.54%2017.00%2C12.00%2015.54%2C13.46%2015.54%2C15.54%2013.46%2C15.54%2012.00%2C17.00%2010.54%2C15.54%208.46%2C15.54%208.46%2C13.46%207.00%2C12.00%208.46%2C10.54%208.46%2C8.46%2010.54%2C8.46%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
+.steps button.done .ck{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22%235bb5e3%22/%3E%3Cpolygon%20points%3D%2212.00%2C7.00%2013.46%2C8.46%2015.54%2C8.46%2015.54%2C10.54%2017.00%2C12.00%2015.54%2C13.46%2015.54%2C15.54%2013.46%2C15.54%2012.00%2C17.00%2010.54%2C15.54%208.46%2C15.54%208.46%2C13.46%207.00%2C12.00%208.46%2C10.54%208.46%2C8.46%2010.54%2C8.46%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E")}
 .steps .plain{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:15px}
 .pf{border-top:1px solid var(--line);background:var(--soft);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ctr{flex:1 1 220px;display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
