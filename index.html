@@ -130,7 +130,7 @@ body:not(.v-day) .intro{display:none}
 .sec h3::before{content:"";width:22px;height:22px;flex:none;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2212.00%2C1.00%2015.22%2C4.22%2019.78%2C4.22%2019.78%2C8.78%2023.00%2C12.00%2019.78%2C15.22%2019.78%2C19.78%2015.22%2C19.78%2012.00%2C23.00%208.78%2C19.78%204.22%2C19.78%204.22%2C15.22%201.00%2C12.00%204.22%2C8.78%204.22%2C4.22%208.78%2C4.22%22%20fill%3D%22none%22%20stroke%3D%22%23f5f0e4%22%20stroke-width%3D%221.4%22/%3E%3Cpolygon%20points%3D%2212.00%2C6.50%2013.61%2C8.11%2015.89%2C8.11%2015.89%2C10.39%2017.50%2C12.00%2015.89%2C13.61%2015.89%2C15.89%2013.61%2C15.89%2012.00%2C17.50%2010.39%2C15.89%208.11%2C15.89%208.11%2C13.61%206.50%2C12.00%208.11%2C10.39%208.11%2C8.11%2010.39%2C8.11%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
 .sec span{font-size:13px;opacity:.9}
 .list{display:grid;gap:10px}
-.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--paper);border:1px solid transparent;border-radius:20px;padding:4px;text-align:start;width:100%;min-height:72px;transition:border-color .2s}
+.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:var(--paper);border:1px solid transparent;border-radius:20px;padding:4px;text-align:start;width:100%;min-height:72px;transition:border-color .2s}
 .ckb{border:0;background:none;width:60px;height:64px;display:grid;place-items:center;border-radius:16px;padding:0}
 .ckb:active .ck{transform:scale(.88)}
 .ckb .ck{transition:transform .15s}
@@ -139,10 +139,11 @@ body:not(.v-day) .intro{display:none}
 .ib{border:0;background:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:start;padding:8px 10px;min-height:64px;border-radius:16px;width:100%}
 .ckb:focus-visible,.ib:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
 .ref .it{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:12px 14px}
-.dbtn{margin-inline-end:8px;height:36px;border-radius:11px;border:1.5px solid var(--deep);background:var(--soft);color:var(--deep);font:600 12.5px "Readex Pro",sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;white-space:nowrap}
-.dbtn .bx{width:17px;height:17px;border:1.5px solid var(--deep);border-radius:5px;display:grid;place-items:center;background:var(--paper);flex:none}
-.dbtn .bx svg{width:12px;height:12px;opacity:0}
-@media(max-width:600px){.ib .ck{width:36px;height:36px}.ib{gap:8px;padding:8px 8px}}
+.dbtn{justify-self:start;margin:-4px 0 10px;margin-inline-start:64px;height:28px;border-radius:9px;border:1.2px solid var(--deep);background:var(--soft);color:var(--deep);font:600 11.5px "Readex Pro",sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;white-space:nowrap}
+.ev>.dbtn{margin-inline-start:88px}
+.dbtn .bx{width:14px;height:14px;border:1.2px solid var(--deep);border-radius:4px;display:grid;place-items:center;background:var(--paper);flex:none}
+.dbtn .bx svg{width:10px;height:10px;opacity:0}
+@media(max-width:600px){.ib .ck{width:36px;height:36px}.ib{gap:8px;padding:8px 8px}.it>.dbtn{margin-inline-start:52px}}
 .dbtn:active{transform:scale(.98)}
 .dbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .done>.dbtn{background:var(--deep);color:var(--paper)}
@@ -165,14 +166,14 @@ body:not(.v-day) .intro{display:none}
 </style>
 <section class="view on" id="v-day">
 <div class="sec"><h3>أعمال اليوم</h3><span id="dCount"></span></div>
-<p class="hint"><i></i>عند إتمام أيّ عمل اضغط «أتممت» بجانبه</p>
+<p class="hint"><i></i>عند إتمام أيّ عمل اضغط «أتممت» تحته</p>
 <div class="list" id="dayList"></div>
 <div id="friBox"></div>
 </section>
 
 <style>
 .tl{display:grid;gap:12px}
-.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--paper);border:1px solid transparent;border-radius:22px;padding:4px;width:100%}
+.ev{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:var(--paper);border:1px solid transparent;border-radius:22px;padding:4px;width:100%}
 .ev.done .ckb .ck{animation:pop .35s}
 .evb{border:0;background:none;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;text-align:start;padding:10px;border-radius:18px;width:100%}
 .ev .dn{border-radius:32px 32px 12px 12px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;align-content:center;padding:8px 0;color:var(--deep)}
