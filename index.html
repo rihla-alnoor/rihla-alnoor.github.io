@@ -706,7 +706,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 </div></div>
 <script>
 (() => {
-  const K = 'rihla-inst-hide', el = document.getElementById('inst');
+  const K = 'rihla-inst-hide2', el = document.getElementById('inst');
   if (!el) return;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
