@@ -90,7 +90,7 @@ var(--bg)}
 .intro p{margin:0 0 6px;font-size:18px;line-height:1.85;font-weight:300}
 .intro blockquote{margin:4px 0 14px;font-size:19px;line-height:1.85;font-weight:400}
 .intro .gap{height:14px}
-body:not(.v-day) .intro{display:none}
+body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 </style>
 <div class="atmo"><div class="beams"></div></div>
 <div class="band" aria-hidden="true"></div>
@@ -327,9 +327,9 @@ body:not(.v-day) .intro{display:none}
 </style>
 <nav class="nav" aria-label="التنقّل"><div>
 <button data-v="day" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>اليوم</button>
-<button data-v="special"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>المناسبات</button>
-<button data-v="all"><svg viewBox="0 0 24 24"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13"/></svg>الأعمال</button>
-<button data-v="month"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>الشهر</button>
+<button data-v="special"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>الأعمال الخاصة</button>
+<button data-v="all"><svg viewBox="0 0 24 24"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13"/></svg>الأعمال العامة</button>
+<button data-v="month"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>التقويم</button>
 </div></nav>
 
 <style>
@@ -574,7 +574,7 @@ const toast = m => { const t = $('#toast'); t.textContent = m; t.style.opacity =
 /* الأحداث */
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.v) { document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v)); window.scrollTo({top:0}); $('#todayCard').style.display = ['day','special'].includes(b.dataset.v) ? '' : 'none'; document.body.className = 'v-' + b.dataset.v; try { history.replaceState(null, '', '#' + b.dataset.v); } catch (er) {} return; }
+  if (b.dataset.v) { document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v)); window.scrollTo({top:0}); $('#todayCard').style.display = b.dataset.v === 'day' ? '' : 'none'; document.body.className = 'v-' + b.dataset.v; try { history.replaceState(null, '', '#' + b.dataset.v); } catch (er) {} return; }
   if (b.dataset.d) { sel = +b.dataset.d; render(); return; }
   if (b.dataset.go) { sel = +b.dataset.go; document.querySelector('.nav [data-v=day]').click(); render(); return; }
   if (b.dataset.qk) { const it = R.daily.find(x => x.id === b.dataset.qk), o = ds(sel), was = itemDone(it, sel);
