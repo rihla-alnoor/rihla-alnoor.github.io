@@ -544,9 +544,8 @@ function footItem() {
 }
 function zadFor(d) { const Z = R.zad || {}; let k = Math.max(1, d || 1); while (k > 0 && !Z[k]) k--; if (!Z[k]) { k = Math.min(...Object.keys(Z).map(Number)); } return Z[k] ? {d:k, z:Z[k]} : null; }
 function openZad() {
-  if (window.showZadPop && window.showZadPop(curDay || 1)) return;
   const x = zadFor(curDay || 1); cur = {k:'zad'};
-  $('#shTag').textContent = x ? ar(x.d) + ' رجب · عبارة اليوم' : 'عبارة اليوم';
+  $('#shTag').textContent = x ? ar(x.d) + ' رجب' : '';
   $('#shT').textContent = 'زاد السائرين';
   const z = x && x.z;
   $('#shB').innerHTML = z ? `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${z.n || z.q ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}</div><p class="aft" style="text-align:center">عبارةٌ جديدة كلّ يوم من أيام رجب</p>` : '<p class="src">تصلك عبارة اليوم قريبًا.</p>';
