@@ -471,8 +471,8 @@ function renderToday() {
   const p = dayPct(sel);
   $('#ringP').style.strokeDashoffset = 314 * (1 - p);
   $('#ringN').textContent = ar(Math.round(p * 100)) + '٪';
-  $('#dTitle').textContent = dayTitle(sel) + (sel === curDay ? ' · اليوم' : '');
-  $('#dSub').textContent = wName(sel) + ' ' + gName(sel) + ' · ' + (p >= 1 ? 'تمّ برنامج هذا اليوم، تقبّل الله' : 'أنجزت ' + ar(R.daily.filter(it => itemDone(it, sel)).length) + ' من ' + ar(R.daily.length) + ' أعمال');
+  $('#dTitle').textContent = dayTitle(sel);
+  $('#dSub').textContent = wName(sel) + ' ' + gName(sel) + (p >= 1 ? ' · تمّ برنامج هذا اليوم، تقبّل الله' : '');
   const oc = occOf(sel); $('#occ').style.display = oc.length ? '' : 'none';
   $('#occ').innerHTML = oc.length ? '<h4>مناسبات اليوم</h4>' + oc.map(occHTML).join('') : '';
   $('#alerts').innerHTML = alertsFor(sel).map(a => `<button class="alert" ${a.ev ? `data-ev="${a.ev}"` : 'data-fr="1"'}><span class="sunb"></span><span><b>${esc(a.t)}</b><span>${esc(a.s)}</span></span></button>`).join('');
