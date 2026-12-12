@@ -484,7 +484,7 @@ function renderList() {
 }
 function renderEvents() {
   $('#evList').innerHTML = R.special.map(ev => { const e = evDay(ev); const now = ev.id === 'bid' ? (sel >= 13 && sel <= 15) : e.d === sel; const f = evFrac(ev); const n = ev.when === 'raghaib' ? firstFri() : (ev.night || ev.day);
-    return `<div class="ev${now ? ' now' : ''}${f >= 1 ? ' done' : ''}"><button class="evb" data-ev="${ev.id}"><span class="dn"><b>${ar(n)}</b><i>${ev.night || ev.when ? 'ليلة' : 'يوم'}</i></span><span><h4>${esc(ev.t)}</h4><p>${esc(ev.when === 'raghaib' ? e.lab + ' · مساء ' + wName(e.d) + ' ' + gName(e.d) : ev.tag)} · ${ar(ev.steps.filter((_, i) => (S.sp[ev.id] || {})[i]).length)}/${ar(ev.steps.length)}</p><span class="bar"><i style="width:${f * 100}%"></i></span></span></button><button class="dbtn" data-qe="${ev.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(ev.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
+    return `<div class="ev${now ? ' now' : ''}${f >= 1 ? ' done' : ''}"><button class="evb" data-ev="${ev.id}"><span class="dn"><b>${ar(n)}</b><i>${ev.night || ev.when ? 'ليلة' : 'يوم'}</i></span><span><h4>${esc(ev.t)}</h4><p>${esc(ev.when === 'raghaib' ? e.lab + ' · مساء ' + wName(e.d) + ' ' + gName(e.d) : ev.tag)} · ${ar(ev.steps.filter((_, i) => (S.sp[ev.id] || {})[i]).length)}/${ar(ev.steps.length)}</p></span></button><button class="dbtn" data-qe="${ev.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(ev.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
 }
 function renderAll() {
   $('#openingTxt').textContent = R.opening;
