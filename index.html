@@ -85,6 +85,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .intro blockquote{margin:4px 0 14px;font-size:19px;line-height:1.85;font-weight:400}
 .intro .gap{height:14px}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
+
+body.v-day .htop{justify-content:center;text-align:center;padding:46px 14px 22px}
+body.v-day .htop>div:first-child{flex:1 1 100%}
+body.v-day .htop::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3%2C300%20V78%20Q3%2C56%2034%2C52%20Q148%2C44%20182%2C16%20Q200%2C1%20218%2C16%20Q252%2C44%20366%2C52%20Q397%2C56%20397%2C78%20V300%22%20fill%3D%22rgba%28255%2C255%2C255%2C.07%29%22%20stroke%3D%22rgba%28247%2C242%2C230%2C.6%29%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M12%2C300%20V82%20Q12%2C64%2038%2C61%20Q152%2C53%20186%2C26%20Q200%2C14%20214%2C26%20Q248%2C53%20362%2C61%20Q388%2C64%20388%2C82%20V300%22%20fill%3D%22none%22%20stroke%3D%22rgba%28247%2C242%2C230%2C.3%29%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+body.v-day .brand{font-size:clamp(42px,11vw,72px)}
+.orn{height:36px;margin:8px -4px 0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22l%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d4b67a%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d4b67a%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%221%22%20x2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d4b67a%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d4b67a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%2C20%20H172%20L180%2C17%20L180%2C23%20L172%2C20Z%22%20fill%3D%22url%28%23l%29%22%20stroke%3D%22url%28%23l%29%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22M400%2C20%20H228%20L220%2C17%20L220%2C23%20L228%2C20Z%22%20fill%3D%22url%28%23r%29%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%221.4%22/%3E%3Cg%20transform%3D%22translate%28200%2C20%29%22%20fill%3D%22none%22%20stroke%3D%22%23d4b67a%22%20stroke-width%3D%221.6%22%3E%3Crect%20x%3D%22-11%22%20y%3D%22-11%22%20width%3D%2222%22%20height%3D%2222%22/%3E%3Crect%20x%3D%22-11%22%20y%3D%22-11%22%20width%3D%2222%22%20height%3D%2222%22%20transform%3D%22rotate%2845%29%22/%3E%3Ccircle%20r%3D%225.5%22/%3E%3Ccircle%20r%3D%221.8%22%20fill%3D%22%23d4b67a%22/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 1px 3px rgba(40,55,80,.3))}
+.introcard{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:12px;background:var(--paper);border-radius:22px;padding:18px 14px 18px 10px;box-shadow:0 22px 50px -30px rgba(30,45,70,.6),inset 0 0 0 5px var(--paper),inset 0 0 0 6px light-dark(rgba(184,149,92,.35),rgba(217,181,106,.3))}
+.introcard .intro{margin:0;max-width:none;color:var(--ink);text-shadow:none;padding-inline-end:12px;border-inline-end:1px solid light-dark(rgba(74,97,130,.25),rgba(233,225,204,.2))}
+.introcard .intro h2{white-space:nowrap;font-size:clamp(23px,6.6vw,40px);color:var(--deep);margin-bottom:8px}
+.introcard .intro p{font-size:clamp(13.5px,3.7vw,17px);line-height:1.8;font-weight:400}
+.introcard .intro blockquote{font-size:clamp(14px,3.9vw,18px);line-height:1.8;margin:2px 0 8px}
+.introcard .zad,.introcard .zad:hover{position:static;transform:none;width:auto;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:4px 0 0;padding-inline-start:9px;background:none;border:0;border-radius:0;box-shadow:none}
+.introcard .zad b{font-size:clamp(14px,3.9vw,19px)}
+.introcard .zad .zr{width:20px;height:17px}
+.introcard .zad small{font-size:clamp(10.5px,2.9vw,13px);line-height:1.75;margin-top:10px}
+.introcard .zad,.introcard .zad:hover{grid-template-columns:minmax(0,1fr) auto;gap:8px 6px}
+.introcard .zad>span:first-child{display:contents}
+.introcard .zad .zt{grid-column:1/-1}
+.introcard .zad small{grid-column:1;grid-row:2;margin-top:0}
+.introcard .zad .zc{grid-column:2;grid-row:2;align-self:start;margin-top:2px;width:28px;height:28px}
+.introcard .zad .zc svg{width:5px;height:9px}
+body:not(.v-day) .introcard,body:not(.v-day) .orn{display:none}
 </style>
 <div class="atmo"></div>
 <div class="band" aria-hidden="true"></div>
@@ -95,14 +117,18 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 <div class="sub">برنامجٌ عباديٌّ لشهر رجب الأصبّ</div>
 <div class="hdate" id="hdate">…</div>
 </div>
-<button class="zad" id="zadBtn" data-zad="1" aria-label="زاد السائرين — عبارة اليوم"><span><span class="zt"><span class="zr"></span><b>زاد السائرين</b></span><small>نفحاتٌ من الحكمة، وإشراقاتٌ من المعرفة، وزادٌ يعين الروح على المسير إلى الله</small></span><span class="zc"><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><span class="zdot"></span></span></button>
+
 </div>
+<div class="orn" aria-hidden="true"></div>
+<div class="introcard">
 <section class="intro">
 <h2>إلى رجب نسير</h2>
 <p>ولعلّنا نبلغ رجب، وقد تغيّر في قلوبنا شيء…</p>
 <blockquote>«شهر رجب هو عيد الذين ينوون إصلاح قلوبهم».</blockquote>
 <p>فلنجعل من هذه الأيام فرصةً لتهيئة قلوبنا لهذا العيد. لعلّنا نصل إليه وقد تركنا ذنبًا، أو أصلحنا خُلُقًا، أو أصبحنا أشدّ حرصًا على طاعة الله.</p>
 </section>
+<button class="zad" id="zadBtn" data-zad="1" aria-label="زاد السائرين — عبارة اليوم"><span><span class="zt"><span class="zr"></span><b>زاد السائرين</b></span><small>نفحاتٌ من الحكمة، وإشراقاتٌ من المعرفة، وزادٌ يعين الروح على المسير إلى الله</small></span><span class="zc"><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><span class="zdot"></span></span></button>
+</div>
 </header>
 
 <style>
