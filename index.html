@@ -205,8 +205,8 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .ev .dn i{font-style:normal;font-size:12px}
 .ev h4{margin:0;font:600 17px/1.35 "Readex Pro"}
 .ev p{margin:2px 0 8px;color:var(--mute);font-size:13px}
-.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--deep);border-radius:6px;transition:width .4s}
+.bar{display:block;position:relative;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:6px;max-height:6px;width:0;background:var(--deep);border-radius:6px;transition:width .4s}
 .ev.now{border-color:var(--deep);box-shadow:0 0 0 3px light-dark(rgba(245,240,228,.6),rgba(230,220,194,.25))}
 .ev.now .dn{background:var(--deep);color:var(--paper)}
 </style>
