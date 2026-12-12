@@ -544,6 +544,7 @@ function footItem() {
 }
 function zadFor(d) { const Z = R.zad || {}; let k = Math.max(1, d || 1); while (k > 0 && !Z[k]) k--; if (!Z[k]) { k = Math.min(...Object.keys(Z).map(Number)); } return Z[k] ? {d:k, z:Z[k]} : null; }
 function openZad() {
+  if (window.showZadPop && window.showZadPop(curDay || 1)) return;
   const x = zadFor(curDay || 1); cur = {k:'zad'};
   $('#shTag').textContent = x ? ar(x.d) + ' رجب · عبارة اليوم' : 'عبارة اليوم';
   $('#shT').textContent = 'زاد السائرين';
@@ -748,21 +749,24 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 </div></div>
 <script>
 (() => {
-  const el = document.getElementById('zpop'); if (!el) return;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (!standalone) return;
-  const RJ = window.RJ; if (!RJ) return; const K = 'rihla-zpop-day', d = RJ.day() || 0;
-  if (!d) return;
-  let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
-  if (last === String(d)) return;
-  const x = RJ.zad(d), ar = RJ.ar, esc = RJ.esc; if (!x || !x.z) return; const z = x.z;
-  document.getElementById('zpTag').textContent = ar(d) + ' رجب';
-  document.getElementById('zpB').innerHTML = `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${z.n || z.q ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}</div>`;
-  const close = () => { el.classList.remove('show'); try { localStorage.setItem(K, String(d)); RJ.read(d); const b = document.getElementById('zadBtn'); if (b) b.classList.add('read'); } catch (e) {} };
+  const el = document.getElementById('zpop'), RJ = window.RJ; if (!el || !RJ) return;
+  const K = 'rihla-zpop-day'; let cd = 0;
+  const close = () => { el.classList.remove('show'); try { localStorage.setItem(K, String(cd)); RJ.read(cd); const b = document.getElementById('zadBtn'); if (b) b.classList.add('read'); } catch (e) {} };
+  window.showZadPop = d => {
+    d = d || 1; const x = RJ.zad(d), ar = RJ.ar, esc = RJ.esc; if (!x || !x.z) return false; const z = x.z; cd = d;
+    document.getElementById('zpTag').textContent = ar(d) + ' رجب';
+    document.getElementById('zpB').innerHTML = `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${z.n || z.q ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}</div>`;
+    el.classList.add('show'); return true;
+  };
   document.getElementById('zpX').onclick = close;
   el.addEventListener('click', e => { if (e.target === el) close(); });
   document.getElementById('zpGo').onclick = () => { close(); const n = document.querySelector('.nav [data-v=day]'); if (n && !n.classList.contains('on')) n.click(); setTimeout(() => { const l = document.getElementById('dayList'); if (l) l.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 80); };
-  setTimeout(() => el.classList.add('show'), 500);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const d = RJ.day() || 0;
+  if (!standalone || !d) return;
+  let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
+  if (last === String(d)) return;
+  setTimeout(() => window.showZadPop(d), 500);
 })();
 </script>
 </body>
