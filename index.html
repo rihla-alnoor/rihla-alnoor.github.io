@@ -169,7 +169,8 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 @media(max-width:600px){.ib .ck{width:36px;height:36px}.ib{gap:8px;padding:8px 8px}.it>.dbtn{margin-inline-start:52px}}
 .dbtn:active{transform:scale(.98)}
 .dbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.done>.dbtn{background:var(--deep);color:var(--paper)}
+.dbtn{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:72px;min-width:72px;max-width:72px;height:28px;min-height:28px;max-height:28px;align-self:start;line-height:1;overflow:hidden;flex:none;grid-column:1}
+.done>.dbtn,.done>.dbtn[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--paper);height:28px;max-height:28px;width:72px}
 .done>.dbtn .bx{background:var(--paper);border-color:var(--paper)}
 .done>.dbtn .bx svg{opacity:1}
 .it:hover{border-color:var(--sky)}
