@@ -678,5 +678,56 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 } } catch (e) {}
 }
 </script>
+<style>
+.inst{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(40,55,80,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.inst.show{display:flex;animation:instf .35s ease}
+@keyframes instf{from{opacity:0}}
+@keyframes instu{from{transform:translateY(24px);opacity:0}}
+.inst .ib2{position:relative;width:100%;max-width:400px;background:linear-gradient(180deg,light-dark(#fbf7ee,#3a475e),light-dark(#f1ebdd,#2f3b51));color:var(--ink);border-radius:26px;padding:26px 20px 18px;text-align:center;box-shadow:0 24px 60px -20px rgba(20,30,50,.6),inset 0 0 0 6px light-dark(#f8f3e9,#35425a),inset 0 0 0 7px light-dark(rgba(184,149,92,.45),rgba(217,181,106,.35));animation:instu .45s cubic-bezier(.2,.8,.2,1)}
+.inst .x{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:50%;border:0;background:light-dark(rgba(74,97,130,.1),rgba(233,225,204,.12));color:var(--deep);display:grid;place-items:center;font-size:20px;line-height:1}
+.inst .ir{width:46px;height:40px;margin:0 auto 6px;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%280%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.2%22%20fill%3D%22%234a6182%22/%3E%3Cpath%20d%3D%22M24%2C33%20C27%2C27%2027%2C19%2024%2C13%20C21%2C19%2021%2C27%2024%2C33Z%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
+.inst h3{font:700 23px/1.5 Amiri,serif;color:var(--deep);margin:0}
+.inst .il{margin:4px 0 14px;font-size:13.5px;line-height:1.7;color:var(--mute)}
+.inst ol{list-style:none;margin:0;padding:0;text-align:start;display:grid;gap:8px}
+.inst li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:light-dark(rgba(74,97,130,.07),rgba(233,225,204,.07));border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.6}
+.inst li b.n{width:28px;height:28px;border-radius:50%;background:var(--deep);color:var(--paper);display:grid;place-items:center;font:600 13px "Readex Pro"}
+.inst li svg{width:17px;height:17px;vertical-align:-3px;margin:0 3px;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inst .go{margin-top:14px;width:100%;height:48px;border:0;border-radius:99px;background:var(--deep);color:var(--paper);font:600 15px "Readex Pro";display:none}
+.inst .later{margin-top:10px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div class="inst" id="inst" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="ib2">
+<button class="x" id="instX" aria-label="إغلاق">×</button>
+<div class="ir"></div>
+<h3 id="instT">نزّل «رحلةٌ نَحو النُور» كتطبيق</h3>
+<p class="il">ليكون رفيقك اليومي في رجب، يفتح بلمسة من شاشة جوالك، ويحفظ ما أتممته من أعمال.</p>
+<ol id="instSteps"></ol>
+<button class="go" id="instGo">تثبيت التطبيق الآن</button>
+<button class="later" id="instL">ليس الآن</button>
+</div></div>
+<script>
+(() => {
+  const K = 'rihla-inst-hide', el = document.getElementById('inst');
+  if (!el) return;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+  let hid = 0; try { hid = +localStorage.getItem(K) || 0; } catch (e) {}
+  if (standalone || inFrame || /claude\.ai|claudeusercontent|claude\.site/.test(location.hostname) || Date.now() - hid < 3 * 864e5) return;
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const st = (n, t) => `<li><b class="n">${n}</b><span>${t}</span></li>`;
+  const steps = ios
+    ? [st('١', 'افتح الموقع من متصفح <b>Safari</b>'), st('٢', 'اضغط زر المشاركة <svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> أسفل الشاشة'), st('٣', 'اختر «إضافة إلى الشاشة الرئيسية» <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'), st('٤', 'اضغط «إضافة»، وستجد الوردة على شاشتك')]
+    : [st('١', 'افتح قائمة المتصفح <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></svg> في الأعلى'), st('٢', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'), st('٣', 'اضغط «تثبيت»، وستجد الوردة على شاشتك')];
+  document.getElementById('instSteps').innerHTML = steps.join('');
+  let dp = null; const go = document.getElementById('instGo');
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; go.style.display = 'block'; });
+  go.onclick = async () => { if (!dp) return; dp.prompt(); try { await dp.userChoice; } catch (e) {} dp = null; close(); };
+  addEventListener('appinstalled', () => close());
+  const close = (rem) => { el.classList.remove('show'); if (rem) try { localStorage.setItem(K, Date.now()); } catch (e) {} };
+  document.getElementById('instX').onclick = () => close(1);
+  document.getElementById('instL').onclick = () => close(1);
+  el.addEventListener('click', e => { if (e.target === el) close(1); });
+  setTimeout(() => el.classList.add('show'), 1200);
+})();
+</script>
 </body>
 </html>
