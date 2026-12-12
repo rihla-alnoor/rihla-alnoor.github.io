@@ -431,6 +431,7 @@ const fridays = () => { const a = []; for (let d = 1; d <= 30; d++) if (wd(d) ==
 const firstFri = () => fridays()[0];
 const firstThu = () => { for (let d = 1; d <= 7; d++) if (wd(d) === 4) return d; };
 let sel = curDay || 1;
+window.RJ = {day: () => curDay, zad: d => zadFor(d), ar: x => ar(x), esc: x => esc(x), read: d => { S.zr = d; save(); }};
 const OCC = R.occasions || [];
 const OKN = {b:'ولادة', s:'شهادة · وفاة', e:'مناسبة'};
 const OIC = {b:'<svg viewBox="0 0 24 24"><path d="M12 3l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5L4.9 8.2l5-.6z"/></svg>', s:'<svg viewBox="0 0 24 24"><path d="M12 3c1.6 2 2.2 3.3 2.2 4.4a2.2 2.2 0 0 1-4.4 0C9.8 6.3 10.4 5 12 3z"/><rect x="8.5" y="11" width="7" height="10" rx="1.5"/></svg>', e:'<svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M8.5 10h7M8.5 14h5"/></svg>'};
@@ -724,6 +725,43 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   document.getElementById('instX').onclick = () => close(1);
   document.getElementById('instL').onclick = () => close(1);
   el.addEventListener('click', e => { if (e.target === el) close(1); });
+  setTimeout(() => el.classList.add('show'), 500);
+})();
+</script>
+<style>
+#zpop .go{display:block}
+#zpop .ztag{font-size:11.5px;color:var(--mute);margin:-2px 0 10px}
+#zpop .zcard{margin:16px 0 4px;padding:22px 14px 14px;max-height:52vh;overflow:auto}
+#zpop .zcard i{width:34px;height:28px;top:-14px}
+#zpop .zcard p{font-size:16px;line-height:1.85}
+#zpop .zcard p.big{font-size:18px}
+#zpop .zcard .zq{font-size:17px}
+#zpop .zcard hr{margin:10px auto}
+</style>
+<div class="inst" id="zpop" role="dialog" aria-modal="true" aria-labelledby="zpT"><div class="ib2">
+<button class="x" id="zpX" aria-label="إغلاق">×</button>
+<div class="ir"></div>
+<h3 id="zpT">زاد السائرين</h3>
+<p class="ztag" id="zpTag"></p>
+<div id="zpB"></div>
+<button class="go" id="zpGo">ابدأ بالأعمال الآن</button>
+</div></div>
+<script>
+(() => {
+  const el = document.getElementById('zpop'); if (!el) return;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (!standalone) return;
+  const RJ = window.RJ; if (!RJ) return; const K = 'rihla-zpop-day', d = RJ.day() || 0;
+  if (!d) return;
+  let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
+  if (last === String(d)) return;
+  const x = RJ.zad(d), ar = RJ.ar, esc = RJ.esc; if (!x || !x.z) return; const z = x.z;
+  document.getElementById('zpTag').textContent = ar(d) + ' رجب · عبارة اليوم';
+  document.getElementById('zpB').innerHTML = `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${z.n || z.q ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}</div>`;
+  const close = () => { el.classList.remove('show'); try { localStorage.setItem(K, String(d)); RJ.read(d); const b = document.getElementById('zadBtn'); if (b) b.classList.add('read'); } catch (e) {} };
+  document.getElementById('zpX').onclick = close;
+  el.addEventListener('click', e => { if (e.target === el) close(); });
+  document.getElementById('zpGo').onclick = () => { close(); const n = document.querySelector('.nav [data-v=day]'); if (n && !n.classList.contains('on')) n.click(); setTimeout(() => { const l = document.getElementById('dayList'); if (l) l.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 80); };
   setTimeout(() => el.classList.add('show'), 500);
 })();
 </script>
