@@ -321,6 +321,9 @@ body:not(.v-day) .intro{display:none}
 .dbox h5{margin:0 0 6px;font:600 14px "Readex Pro";color:var(--sky)}
 .dbox .cnt{display:inline-block;margin-top:6px;font:500 13px "Readex Pro";background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--deep)}
 .aft{color:var(--mute);font-size:14px;margin:-4px 0 12px}
+.lead{position:relative;margin:6px 0 18px;padding:26px 18px 16px;border-radius:20px;background:linear-gradient(180deg,light-dark(#eef1f6,#22304a),var(--paper));border:1px solid light-dark(#cfd7e3,#3a4b66);text-align:center}
+.lead i{position:absolute;top:-14px;inset-inline:0;margin:auto;width:34px;height:28px;background:var(--paper) center/80% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%280%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.2%22%20fill%3D%22%234a6182%22/%3E%3Cpath%20d%3D%22M24%2C33%20C27%2C27%2027%2C19%2024%2C13%20C21%2C19%2021%2C27%2024%2C33Z%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E");border-radius:10px}
+.lead p{margin:0;font:400 calc(19px*var(--fs,1))/2 Amiri,serif;color:var(--deep)}
 .steps{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
 .steps button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-height:56px;line-height:1.6;font-size:15px}
 .steps .ck{width:32px;height:32px}
@@ -453,7 +456,7 @@ function renderList() {
   $('#dayList').innerHTML = R.daily.map(it => { const f = itemFrac(it, sel); return `<div class="it${f >= 1 ? ' done' : ''}"><button class="ib" data-it="${it.id}">${ckHTML(f)}<span><b><span class="num">${it.n}</span>${esc(it.t)}</b><small>${esc(it.parts.length > 1 || it.parts[0].c ? partsLabel(it, sel) : it.s)}</small></span></button><button class="dbtn" data-qk="${it.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(it.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
   $('#dCount').textContent = ar(R.daily.filter(it => itemDone(it, sel)).length) + ' / ' + ar(R.daily.length);
   const fr = wd(sel) === 5;
-  $('#friBox').innerHTML = fr ? `<div class="sec" style="margin-top:20px"><h3>عمل يوم الجمعة</h3><span>${ar(sel)} رجب</span></div><div class="list"><div class="it${S.fr[sel] ? ' done' : ''}"><button class="ib" data-fr="1">${ckHTML(S.fr[sel] ? 1 : 0)}<span><b><span class="num">١١</span>صلاة يوم الجمعة</b><small>${esc(R.friday.s)}</small></span></button><button class="dbtn" data-qf="1" aria-pressed="${!!S.fr[sel]}">${DBX(!!S.fr[sel])}</button></div></div>` : '';
+  $('#friBox').innerHTML = fr ? `<div class="sec" style="margin-top:20px"><h3>عمل يوم الجمعة</h3><span>${ar(sel)} رجب</span></div><div class="list"><div class="it${S.fr[sel] ? ' done' : ''}"><button class="ib" data-fr="1">${ckHTML(S.fr[sel] ? 1 : 0)}<span><b><span class="num">١٢</span>صلاة يوم الجمعة</b><small>${esc(R.friday.s)}</small></span></button><button class="dbtn" data-qf="1" aria-pressed="${!!S.fr[sel]}">${DBX(!!S.fr[sel])}</button></div></div>` : '';
 }
 function renderEvents() {
   $('#evList').innerHTML = R.special.map(ev => { const e = evDay(ev); const now = ev.id === 'bid' ? (sel >= 13 && sel <= 15) : e.d === sel; const f = evFrac(ev); const n = ev.when === 'raghaib' ? firstFri() : (ev.night || ev.day);
@@ -485,9 +488,10 @@ function openItem(id) {
   const it = R.daily.find(x => x.id === id); cur = {k:'it', it};
   $('#shTag').textContent = (sel === curDay ? 'اليوم · ' : '') + ar(sel) + ' رجب · ' + it.s;
   $('#shT').textContent = it.t;
-  let h = `<p class="src">${esc(it.src)}</p>` + (it.q ? `<p class="q">${esc(it.q)}</p>` : '') + (it.note ? `<p class="src">${esc(it.note)}</p>` : '');
+  let h = (it.lead ? `<div class="lead"><i></i><p>${esc(it.lead)}</p></div>` : '') + (it.src ? `<p class="src">${esc(it.src)}</p>` : '') + (it.q ? `<p class="q">${esc(it.q)}</p>` : '') + (it.note ? `<p class="src">${esc(it.note)}</p>` : '');
   if (it.steps) h += `<ul class="steps">${it.steps.map(s => `<li class="plain">${esc(s)}</li>`).join('')}</ul>`;
   if (it.txt) h += it.txt.map(t => `<div class="dbox"><div class="dua">${esc(t)}</div>${it.cnt ? `<span class="cnt">${esc(it.cnt)}</span>` : ''}</div>`).join('');
+  if (it.blocks) h += textBlocks(it.blocks);
   if (it.after) h += `<p class="aft">${esc(it.after)}</p>`;
   if (it.month) h += `<p class="aft">مجموعك في الشهر: <b>${ar(total(it.id))}</b> من ${ar(it.month)}</p>`;
   $('#shB').innerHTML = h; footItem(); show();
