@@ -89,6 +89,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
+.grab{position:absolute;top:6px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:light-dark(rgba(74,97,130,.28),rgba(233,225,204,.3));z-index:2;pointer-events:none}
+.ph{padding-top:20px!important}
 .mih{position:absolute;left:-4px;right:-4px;top:-120px;bottom:0;width:calc(100% + 8px);height:calc(100% + 120px);z-index:-1;pointer-events:none;overflow:visible;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
 .mih path{fill:none;stroke-linecap:round}
 #dTitle::before{width:1em!important;height:.86em!important;transform:translateY(-.14em)}
@@ -414,6 +416,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
 <div class="scrim" id="scrim"></div>
 <div class="panel">
+<div class="grab" aria-hidden="true"></div>
 <div class="ph"><div style="flex:1"><span class="tg" id="shTag"></span><h3 id="shT"></h3></div><div class="seg" style="border-radius:12px"><button id="sfM" aria-label="تصغير الخط">أ−</button><button id="sfP" aria-label="تكبير الخط">أ+</button></div><button class="x" id="shX" aria-label="إغلاق">×</button></div>
 <div class="pb" id="shB"></div>
 <div class="pf" id="shF"></div>
@@ -851,6 +854,39 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     const mo = new MutationObserver(() => { if (!open()) { mo.disconnect(); setTimeout(start, 350); } });
     document.querySelectorAll('.inst').forEach(el => mo.observe(el, {attributes: true, attributeFilter: ['class']}));
   }, 650);
+})();
+</script>
+<script>
+(() => {
+  const sh = document.getElementById('sheet'), pn = sh && sh.querySelector('.panel'), sc = document.getElementById('scrim'), body = document.getElementById('shB');
+  if (!pn) return;
+  let y0 = 0, t0 = 0, dy = 0, on = false, maybe = false;
+  pn.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const inHead = !!e.target.closest('.ph'), atTop = body.scrollTop <= 0;
+    if (e.target.closest('input,textarea,select,.seg,button.x')) return;
+    maybe = inHead || atTop; on = false; dy = 0; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, {passive: true});
+  pn.addEventListener('touchmove', e => {
+    if (!maybe) return;
+    const d = e.touches[0].clientY - y0;
+    if (!on) { if (d > 8 && body.scrollTop <= 0) { on = true; pn.style.animation = 'none'; pn.style.transition = 'none'; } else if (d < -4) { maybe = false; return; } else return; }
+    dy = Math.max(0, d - 8); e.preventDefault();
+    pn.style.transform = `translateY(${dy}px)`; sc.style.opacity = String(Math.max(0, 1 - dy / 500));
+  }, {passive: false});
+  const end = () => {
+    if (!on) { maybe = false; return; }
+    on = maybe = false;
+    const v = dy / Math.max(1, Date.now() - t0);
+    if (dy > 110 || v > 0.6) {
+      pn.style.transition = 'transform .22s ease-in'; pn.style.transform = 'translateY(105%)'; sc.style.transition = 'opacity .22s'; sc.style.opacity = '0';
+      setTimeout(() => { document.getElementById('shX').click(); pn.style.transform = pn.style.transition = pn.style.animation = ''; sc.style.opacity = sc.style.transition = ''; }, 220);
+    } else {
+      pn.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; pn.style.transform = ''; sc.style.transition = 'opacity .25s'; sc.style.opacity = '';
+      setTimeout(() => { pn.style.transition = sc.style.transition = ''; }, 260);
+    }
+  };
+  pn.addEventListener('touchend', end); pn.addEventListener('touchcancel', end);
 })();
 </script>
 </body>
