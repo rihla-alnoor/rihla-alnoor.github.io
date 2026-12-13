@@ -101,10 +101,15 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .aud .ap svg{width:12px;height:12px;fill:currentColor}
 .aud .ap .pa,.aud.on .ap .pl{display:none}
 .aud.on .ap .pa{display:block}
-.aud .abar{position:absolute;left:34px;right:34px;bottom:9px;height:2px;border-radius:2px;background:rgba(74,97,130,.1);opacity:0;transition:opacity .3s}
-.aud.on .abar,.aud.seen .abar{opacity:1}
-.aud .abar i{display:block;height:100%;width:0;border-radius:2px;background:var(--deep)}
 body:not(.v-day) .aud{display:none}
+.aseek{display:flex;align-items:center;gap:8px;width:224px;margin:4px auto 0;direction:ltr}
+.aseek .sk{position:relative;width:30px;height:30px;flex:none;border:0;background:none;color:light-dark(var(--paper),var(--paper));padding:0;display:grid;place-items:center;filter:drop-shadow(0 1px 3px rgba(30,45,70,.45))}
+.aseek .sk svg{position:absolute;inset:3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aseek .sk span{font:600 8.5px "Readex Pro";margin-top:1px}
+.aseek input{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(to left,var(--paper) var(--p,0%),rgba(245,240,228,.35) var(--p,0%));outline:none;direction:rtl}
+.aseek input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--deep);box-shadow:0 1px 4px rgba(30,45,70,.4)}
+.aseek input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--deep)}
+body:not(.v-day) .aseek{display:none}
 .pact h2::before{transform:translateY(-.22em)}
 #dTitle{color:var(--deep)}
 .intro h2,.pact h2{display:flex;align-items:center;gap:10px}
@@ -173,7 +178,7 @@ body:not(.v-day) .aud{display:none}
 <div class="occ" id="occ"></div>
 <div class="days" id="days" role="tablist" aria-label="أيام رجب"></div>
 </section>
-<div class="aud" id="audBox"><span class="aorn" aria-hidden="true"></span><svg class="hp" viewBox="0 0 40 34" aria-hidden="true"><path d="M6 22v-4a14 14 0 0 1 28 0v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="3" y="19" width="7" height="12" rx="3" fill="currentColor"/><rect x="30" y="19" width="7" height="12" rx="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"><path d="M15 23v4M18 20v10M21 22v6M24 21v8"/></g></svg><i class="adv" aria-hidden="true"></i><span class="at"><b>استمع إلى الأدعية</b><small id="audT"></small></span><button class="ap" id="audBtn" aria-label="تشغيل الأدعية"><svg class="pl" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="7" y="6" width="3.6" height="12" rx="1.1"/><rect x="13.4" y="6" width="3.6" height="12" rx="1.1"/></svg></button><i class="abar"><i id="audP"></i></i><audio id="aud" preload="none" src="rajab-duas.mp3"></audio></div>
+<div class="aud" id="audBox"><span class="aorn" aria-hidden="true"></span><svg class="hp" viewBox="0 0 40 34" aria-hidden="true"><path d="M6 22v-4a14 14 0 0 1 28 0v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="3" y="19" width="7" height="12" rx="3" fill="currentColor"/><rect x="30" y="19" width="7" height="12" rx="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"><path d="M15 23v4M18 20v10M21 22v6M24 21v8"/></g></svg><i class="adv" aria-hidden="true"></i><span class="at"><b>استمع إلى الأدعية</b><small id="audT"></small></span><button class="ap" id="audBtn" aria-label="تشغيل الأدعية"><svg class="pl" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="7" y="6" width="3.6" height="12" rx="1.1"/><rect x="13.4" y="6" width="3.6" height="12" rx="1.1"/></svg></button><audio id="aud" preload="none" src="rajab-duas.mp3"></audio></div><div class="aseek" id="audSeek"><button class="sk" data-sk="15" aria-label="تقديم ١٥ ثانية"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>١٥</span></button><input type="range" id="audR" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل"><button class="sk" data-sk="-15" aria-label="ترجيع ١٥ ثانية"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>١٥</span></button></div>
 
 <style>
 .view{display:none;padding-top:26px}
@@ -790,7 +795,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 </script>
 <script>
 (() => {
-  const box = document.getElementById('audBox'), au = document.getElementById('aud'), t = document.getElementById('audT'), pb = document.getElementById('audP');
+  const box = document.getElementById('audBox'), au = document.getElementById('aud'), t = document.getElementById('audT'), rg = document.getElementById('audR'); let dragging = false;
   if (!box || !au) return;
   const K = 'rihla-aud-pos', ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const fmt = x => { x = Math.max(0, Math.floor(x || 0)); return ar(Math.floor(x / 60)) + ':' + ar(String(x % 60).padStart(2, '0')); };
@@ -801,12 +806,17 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     if (au.paused) { if (pos && !au.currentTime) { au.preload = 'auto'; au.addEventListener('loadedmetadata', () => { if (pos < au.duration - 5) au.currentTime = pos; }, {once: true}); } au.play().catch(() => {}); cache(); }
     else au.pause();
   };
+  const ready = () => new Promise(r => { if (au.readyState >= 1) return r(); au.preload = 'auto'; au.addEventListener('loadedmetadata', () => r(), {once: true}); au.load(); });
+  const seekTo = async x => { await ready(); const d = au.duration || 0; if (!d) return; au.currentTime = Math.max(0, Math.min(d - 0.5, x)); pos = au.currentTime; try { localStorage.setItem(K, String(Math.floor(pos))); } catch (e) {} if (au.paused) { t.textContent = fmt(au.currentTime) + ' / ' + fmt(d); rg.value = Math.round(au.currentTime / d * 1000); rg.style.setProperty('--p', (au.currentTime / d * 100) + '%'); } };
+  rg.addEventListener('input', () => { dragging = true; rg.style.setProperty('--p', (rg.value / 10) + '%'); if (au.duration) t.textContent = fmt(rg.value / 1000 * au.duration) + ' / ' + fmt(au.duration); });
+  rg.addEventListener('change', async () => { dragging = false; await ready(); seekTo(rg.value / 1000 * (au.duration || 0)); });
+  document.querySelectorAll('#audSeek [data-sk]').forEach(b => b.onclick = async () => { await ready(); seekTo((au.currentTime || pos || 0) + +b.dataset.sk); });
   au.addEventListener('play', () => box.classList.add('on', 'seen'));
   au.addEventListener('pause', () => box.classList.remove('on'));
-  au.addEventListener('ended', () => { box.classList.remove('on'); pos = 0; try { localStorage.removeItem(K); } catch (e) {} t.textContent = ''; pb.style.width = 0; box.classList.remove('seen'); });
+  au.addEventListener('ended', () => { box.classList.remove('on'); pos = 0; try { localStorage.removeItem(K); } catch (e) {} t.textContent = ''; rg.value = 0; rg.style.setProperty('--p', '0%'); box.classList.remove('seen'); });
   let last = 0;
   au.addEventListener('timeupdate', () => {
-    const d = au.duration || 0; if (d) { pb.style.width = (au.currentTime / d * 100) + '%'; t.textContent = fmt(au.currentTime) + ' / ' + fmt(d); }
+    const d = au.duration || 0; if (d) { if (!dragging) { rg.value = Math.round(au.currentTime / d * 1000); rg.style.setProperty('--p', (au.currentTime / d * 100) + '%'); } t.textContent = fmt(au.currentTime) + ' / ' + fmt(d); }
     if (Math.abs(au.currentTime - last) > 3) { last = au.currentTime; pos = last; try { localStorage.setItem(K, String(Math.floor(last))); } catch (e) {} }
   });
   if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({title: 'أدعية شهر رجب', artist: 'جهاد الحداد', album: 'رحلةٌ نحو النور', artwork: [{src: 'icon-512.png', sizes: '512x512', type: 'image/png'}]}); } catch (e) {} }
