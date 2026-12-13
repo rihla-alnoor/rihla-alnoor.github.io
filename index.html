@@ -97,11 +97,15 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .aud .at b{font:700 15px/1.35 Amiri,serif;color:var(--deep);white-space:nowrap}
 .aud .at small{font-size:9.5px;color:var(--mute);min-height:0}
 .aud .at small:empty{display:none}
-.aud .ap{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 4px 10px -4px var(--deep)}
+.aud .ap{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 0 0 3px light-dark(rgba(184,149,92,.35),rgba(217,181,106,.3));margin-left:6px}
 .aud .ap svg{width:12px;height:12px;fill:currentColor}
 .aud .ap .pa,.aud.on .ap .pl{display:none}
 .aud.on .ap .pa{display:block}
 body:not(.v-day) .aud{display:none}
+.aud .wv path{transform-box:fill-box;transform-origin:center;animation:wv 1.1s ease-in-out infinite;animation-play-state:paused}
+.aud .wv path:nth-child(2){animation-delay:-.3s}.aud .wv path:nth-child(3){animation-delay:-.6s}.aud .wv path:nth-child(4){animation-delay:-.15s}.aud .wv path:nth-child(5){animation-delay:-.45s}
+.aud.on .wv path{animation-play-state:running}
+@keyframes wv{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .aseek{display:flex;align-items:center;gap:8px;width:224px;margin:4px auto 0;direction:ltr}
 .aseek .sk{position:relative;width:30px;height:30px;flex:none;border:0;background:none;color:light-dark(var(--paper),var(--paper));padding:0;display:grid;place-items:center;filter:drop-shadow(0 1px 3px rgba(30,45,70,.45))}
 .aseek .sk svg{position:absolute;inset:3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -178,7 +182,7 @@ body:not(.v-day) .aseek{display:none}
 <div class="occ" id="occ"></div>
 <div class="days" id="days" role="tablist" aria-label="أيام رجب"></div>
 </section>
-<div class="aud" id="audBox"><span class="aorn" aria-hidden="true"></span><svg class="hp" viewBox="0 0 40 34" aria-hidden="true"><path d="M6 22v-4a14 14 0 0 1 28 0v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="3" y="19" width="7" height="12" rx="3" fill="currentColor"/><rect x="30" y="19" width="7" height="12" rx="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"><path d="M15 23v4M18 20v10M21 22v6M24 21v8"/></g></svg><i class="adv" aria-hidden="true"></i><span class="at"><b>استمع إلى الأدعية</b><small id="audT"></small></span><button class="ap" id="audBtn" aria-label="تشغيل الأدعية"><svg class="pl" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="7" y="6" width="3.6" height="12" rx="1.1"/><rect x="13.4" y="6" width="3.6" height="12" rx="1.1"/></svg></button><audio id="aud" preload="none" src="rajab-duas.mp3"></audio></div><div class="aseek" id="audSeek"><button class="sk" data-sk="15" aria-label="تقديم ١٥ ثانية"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>١٥</span></button><input type="range" id="audR" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل"><button class="sk" data-sk="-15" aria-label="ترجيع ١٥ ثانية"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>١٥</span></button></div>
+<div class="aud" id="audBox"><span class="aorn" aria-hidden="true"></span><svg class="hp" viewBox="0 0 40 34" aria-hidden="true"><path d="M6 22v-4a14 14 0 0 1 28 0v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="3" y="19" width="7" height="12" rx="3" fill="currentColor"/><rect x="30" y="19" width="7" height="12" rx="3" fill="currentColor"/><g class="wv" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M15 21v8"/><path d="M18 19v12"/><path d="M21 21v8"/><path d="M24 19v12"/><path d="M27 22v6"/></g></svg><i class="adv" aria-hidden="true"></i><span class="at"><b>استمع إلى الأدعية</b><small id="audT"></small></span><button class="ap" id="audBtn" aria-label="تشغيل الأدعية"><svg class="pl" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="7" y="6" width="3.6" height="12" rx="1.1"/><rect x="13.4" y="6" width="3.6" height="12" rx="1.1"/></svg></button><audio id="aud" preload="none" src="rajab-duas.mp3"></audio></div><div class="aseek" id="audSeek"><button class="sk" data-sk="15" aria-label="تقديم ١٥ ثانية"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span>١٥</span></button><input type="range" id="audR" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل"><button class="sk" data-sk="-15" aria-label="ترجيع ١٥ ثانية"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>١٥</span></button></div>
 
 <style>
 .view{display:none;padding-top:26px}
