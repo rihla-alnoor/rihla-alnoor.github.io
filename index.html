@@ -89,6 +89,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div:first-child{text-align:center}
 .htop{justify-content:center}
+.mih{position:absolute;left:-4px;right:-4px;top:-120px;bottom:0;width:calc(100% + 8px);height:calc(100% + 120px);z-index:-1;pointer-events:none;overflow:visible;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
+.mih path{fill:none;stroke-linecap:round}
+#dTitle::before{width:1em!important;height:.86em!important;transform:translateY(-.14em)}
 #dTitle{display:flex;align-items:center;gap:8px}
 #dTitle::before{content:"";flex:none;width:.8em;height:.68em;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%280%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.2%22%20fill%3D%22%234a6182%22/%3E%3Cpath%20d%3D%22M24%2C33%20C27%2C27%2027%2C19%2024%2C13%20C21%2C19%2021%2C27%2024%2C33Z%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
 .aud{position:relative;display:flex;align-items:center;gap:8px;width:250px;height:70px;margin:26px auto 6px;padding:0 20px 0 18px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20260%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M30%208H230C236%208%20238%2015%20246%2017C255%2019%20257%2027%20257%2032C257%2037%20255%2045%20246%2047C238%2049%20236%2056%20230%2056H30C24%2056%2022%2049%2014%2047C5%2045%203%2037%203%2032C3%2027%205%2019%2014%2017C22%2015%2024%208%2030%208Z%22%20fill%3D%22%23f5efe2%22%20stroke%3D%22%23c9a96a%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M33%2012H227C232%2012%20234%2018%20241%2020C249%2022%20251%2028%20251%2032C251%2036%20249%2042%20241%2044C234%2046%20232%2052%20227%2052H33C28%2052%2026%2046%2019%2044C11%2042%209%2036%209%2032C9%2028%2011%2022%2019%2020C26%2018%2028%2012%2033%2012Z%22%20fill%3D%22none%22%20stroke%3D%22%23c9a96a%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%221%22/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 8px 14px rgba(30,45,70,.28))}
@@ -118,13 +121,12 @@ body:not(.v-day) .aud{display:none}
 .intro h2::before,.pact h2::before{content:"";flex:none;width:.85em;height:.73em;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22%20fill%3D%22%23f5f0e4%22%20stroke%3D%22%23f5f0e4%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22%20fill%3D%22%23f5f0e4%22%20stroke%3D%22%23f5f0e4%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%280%29%22%20fill%3D%22%23f5f0e4%22%20stroke%3D%22%23f5f0e4%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.2%22%20fill%3D%22%23f5f0e4%22/%3E%3Cpath%20d%3D%22M24%2C33%20C27%2C27%2027%2C19%2024%2C13%20C21%2C19%2021%2C27%2024%2C33Z%22%20fill%3D%22%237d8ea6%22/%3E%3C/svg%3E");filter:drop-shadow(0 1px 4px rgba(40,55,80,.4))}
 .brand,.intro h2,#dTitle{font-family:Amiri,serif;font-weight:700;line-height:1.5}
 .htop{padding:26px 14px 22px}
-.htop::before{content:"";position:absolute;inset:-120px -4px 0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M6%2C300%20V150%20C6%2C124%2026%2C112%2060%2C106%20C118%2C96%20160%2C62%20186%2C0%22%20pathLength%3D%221%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.5%29%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-dasharray%3D%221%201%22%20stroke-dashoffset%3D%22-1%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20values%3D%22-1%3B0%22%20dur%3D%223.2s%22%20begin%3D%22.3s%22%20fill%3D%22freeze%22%20calcMode%3D%22spline%22%20keyTimes%3D%220%3B1%22%20keySplines%3D%22.45%20.1%20.35%201%22/%3E%3C/path%3E%3Cpath%20d%3D%22M394%2C300%20V150%20C394%2C124%20374%2C112%20340%2C106%20C282%2C96%20240%2C62%20214%2C0%22%20pathLength%3D%221%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.5%29%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-dasharray%3D%221%201%22%20stroke-dashoffset%3D%22-1%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20values%3D%22-1%3B0%22%20dur%3D%223.2s%22%20begin%3D%22.3s%22%20fill%3D%22freeze%22%20calcMode%3D%22spline%22%20keyTimes%3D%220%3B1%22%20keySplines%3D%22.45%20.1%20.35%201%22/%3E%3C/path%3E%3Cpath%20d%3D%22M18%2C300%20V156%20C18%2C134%2036%2C124%2066%2C118%20C124%2C108%20168%2C72%20196%2C0%22%20pathLength%3D%221%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.26%29%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-dasharray%3D%221%201%22%20stroke-dashoffset%3D%22-1%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20values%3D%22-1%3B0%22%20dur%3D%223.2s%22%20begin%3D%22.75s%22%20fill%3D%22freeze%22%20calcMode%3D%22spline%22%20keyTimes%3D%220%3B1%22%20keySplines%3D%22.45%20.1%20.35%201%22/%3E%3C/path%3E%3Cpath%20d%3D%22M382%2C300%20V156%20C382%2C134%20364%2C124%20334%2C118%20C276%2C108%20232%2C72%20204%2C0%22%20pathLength%3D%221%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.26%29%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-dasharray%3D%221%201%22%20stroke-dashoffset%3D%22-1%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20values%3D%22-1%3B0%22%20dur%3D%223.2s%22%20begin%3D%22.75s%22%20fill%3D%22freeze%22%20calcMode%3D%22spline%22%20keyTimes%3D%220%3B1%22%20keySplines%3D%22.45%20.1%20.35%201%22/%3E%3C/path%3E%3C/svg%3E") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
 </style>
 <div class="atmo"></div>
 <div class="band" aria-hidden="true"></div>
 <main class="wrap">
 <header class="hero">
-<div class="htop"><div>
+<div class="htop"><svg class="mih" aria-hidden="true"></svg><div>
 <h1 class="brand">رحلةٌ نَحو النُور</h1>
 <div class="sub">برنامجٌ عباديٌّ لشهر رجب الأصبّ</div>
 <div class="hdate" id="hdate">…</div>
@@ -822,6 +824,32 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     if (Math.abs(au.currentTime - last) > 3) { last = au.currentTime; pos = last; try { localStorage.setItem(K, String(Math.floor(last))); } catch (e) {} }
   });
   if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({title: 'أدعية شهر رجب', artist: 'جهاد الحداد', album: 'رحلةٌ نحو النور', artwork: [{src: 'icon-512.png', sizes: '512x512', type: 'image/png'}]}); } catch (e) {} }
+})();
+</script>
+<script>
+(() => {
+  const svg = document.querySelector('.mih'); if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const L1 = [[6,300],[6,150],[6,124,26,112,60,106],[118,96,160,62,186,0]], L2 = [[18,300],[18,156],[18,134,36,124,66,118],[124,108,168,72,196,0]];
+  let started = false, paths = [];
+  const build = () => {
+    const r = svg.getBoundingClientRect(), W = r.width, H = r.height; if (!W || !H) return;
+    const sx = x => x / 400 * W, sy = y => y / 300 * H;
+    const d = (P, mir) => { const X = x => sx(mir ? 400 - x : x); let q = `M${X(P[0][0])},${sy(P[0][1])} V${sy(P[1][1])}`; for (const c of P.slice(2)) q += ` C${X(c[0])},${sy(c[1])} ${X(c[2])},${sy(c[3])} ${X(c[4])},${sy(c[5])}`; return q; };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = '';
+    paths = [[L1,0,.5,1.5],[L1,1,.5,1.5],[L2,0,.26,1],[L2,1,.26,1]].map(([P, m, o, w], i) => {
+      const el = document.createElementNS(NS, 'path'); el.setAttribute('d', d(P, m)); el.setAttribute('stroke', `rgba(255,255,255,${o})`); el.setAttribute('stroke-width', w);
+      svg.appendChild(el); const len = el.getTotalLength(); el.style.strokeDasharray = len + ' ' + len; el.style.strokeDashoffset = started ? 0 : -len; el.dataset.d = i > 1 ? 1.2 : 0; return el; });
+  };
+  const start = () => { if (started) return; started = true; paths.forEach(el => { el.style.transition = `stroke-dashoffset 5.5s cubic-bezier(.4,.1,.3,1) ${el.dataset.d}s`; requestAnimationFrame(() => requestAnimationFrame(() => el.style.strokeDashoffset = 0)); }); };
+  build(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { started = true; build(); return; }
+  const open = () => !!document.querySelector('.inst.show');
+  setTimeout(() => {
+    if (!open()) return start();
+    const mo = new MutationObserver(() => { if (!open()) { mo.disconnect(); setTimeout(start, 350); } });
+    document.querySelectorAll('.inst').forEach(el => mo.observe(el, {attributes: true, attributeFilter: ['class']}));
+  }, 900);
 })();
 </script>
 </body>
