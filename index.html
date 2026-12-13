@@ -371,8 +371,10 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .steps .plain{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:15px}
 .pf{border-top:1px solid var(--line);background:var(--soft);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ctr{flex:1 1 220px;display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
-.tap{width:64px;height:64px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,light-dark(#9fb2cc,#c9d6e8),var(--deep));color:var(--paper);font:600 22px "Readex Pro";box-shadow:0 6px 16px -8px var(--deep);flex:none;transition:transform .08s}
+.tap{width:56px;height:56px;border-radius:14px;border:0;background:radial-gradient(circle at 35% 30%,light-dark(#9fb2cc,#c9d6e8),var(--deep));color:var(--paper);font:600 22px "Readex Pro";box-shadow:0 6px 16px -8px var(--deep);flex:none;transition:transform .08s}
 .tap:active{transform:scale(.94)}
+.tap.pop{animation:tpop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tpop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
 .tap.ok{background:var(--deep)}
 .ctr .lb{flex:1;font-size:13px;color:var(--mute)}
 .ctr .lb b{display:block;font:600 20px "Readex Pro";color:var(--ink)}
@@ -579,7 +581,7 @@ function stepsEv() { const a = S.sp[cur.ev.id] || {}; $('#evSteps').innerHTML = 
 let lastFocus = null;
 function show() { lastFocus = document.activeElement; $('#sheet').classList.add('on'); document.body.style.overflow = 'hidden'; $('#shB').scrollTop = 0; $('#shX').focus({preventScroll:true}); }
 function hide() { $('#sheet').classList.remove('on'); document.body.style.overflow = ''; cur = null; render(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
-const buzz = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.opacity = 0, 1800); };
 
 /* الأحداث */
@@ -599,7 +601,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ev) return openEv(b.dataset.ev);
   if (!cur) return;
   const o = ds(sel);
-  if (b.dataset.tap) { const p = cur.it.parts.find(x => x.k === b.dataset.tap), k = cur.it.id + '.' + p.k; o[k] = (o[k] || 0) + 1; buzz(); if (o[k] === p.c) { toast('اكتمل العدد — تقبّل الله'); try { navigator.vibrate && navigator.vibrate([20, 60, 30]); } catch (er) {} } save(); footItem(); return; }
+  if (b.dataset.tap) { const p = cur.it.parts.find(x => x.k === b.dataset.tap), k = cur.it.id + '.' + p.k; o[k] = (o[k] || 0) + 1; buzz(); if (o[k] === p.c) { toast('اكتمل العدد — تقبّل الله'); try { navigator.vibrate && navigator.vibrate([20, 60, 30]); } catch (er) {} } save(); footItem(); const nb = document.querySelector(`[data-tap="${p.k}"]`); if (nb) { nb.classList.remove('pop'); void nb.offsetWidth; nb.classList.add('pop'); } return; }
   if (b.dataset.dec) { const k = cur.it.id + '.' + b.dataset.dec; o[k] = Math.max(0, (o[k] || 0) - 1); save(); footItem(); return; }
   if (b.dataset.tg) { const k = cur.it.id + '.' + b.dataset.tg; o[k] = !o[k]; buzz(); save(); footItem(); if (itemDone(cur.it, sel)) toast('تمّ — تقبّل الله'); return; }
   if (b.dataset.fri) { const d = +b.dataset.fri; S.fr[d] = !S.fr[d]; buzz(); save(); footFri(); return; }
