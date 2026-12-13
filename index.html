@@ -790,7 +790,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 (() => {
   const el = document.getElementById('zpop'), RJ = window.RJ; if (!el || !RJ) return;
   const K = 'rihla-zpop-day'; let cd = 0;
-  const close = () => { el.classList.remove('show'); try { localStorage.setItem(K, String(cd)); RJ.read(cd); const b = document.getElementById('zadBtn'); if (b) b.classList.add('read'); } catch (e) {} };
+  const close = () => { el.classList.remove('show'); try { localStorage.setItem(K, cd + ':' + ((RJ.zad(cd) || {}).d || 0)); RJ.read(cd); const b = document.getElementById('zadBtn'); if (b) b.classList.add('read'); } catch (e) {} };
   window.showZadPop = d => {
     d = d || 1; const x = RJ.zad(d), ar = RJ.ar, esc = RJ.esc; if (!x || !x.z) return false; const z = x.z; cd = d;
     document.getElementById('zpTag').textContent = ar(d) + ' رجب';
@@ -804,7 +804,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   const d = RJ.day() || 0;
   if (!standalone || !d) return;
   let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
-  if (last === String(d)) return;
+  if (last === d + ':' + ((RJ.zad(d) || {}).d || 0)) return;
   window.__popPending = true; setTimeout(() => window.showZadPop(d), 500);
 })();
 </script>
