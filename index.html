@@ -89,6 +89,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div:first-child{text-align:center}
 .htop{justify-content:center}
+.aud{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:min(190px,50vw);margin-top:8px;margin-right:auto;margin-left:calc(-1 * (max(0px, (100vw - 820px) / 2) + max(16px, env(safe-area-inset-left,0px))));padding:6px 12px 8px 8px;background:var(--paper);border-radius:0 14px 14px 0;box-shadow:0 10px 24px -14px rgba(30,45,70,.55),inset 0 0 0 3px var(--paper),inset 0 0 0 4px light-dark(rgba(184,149,92,.4),rgba(217,181,106,.3));overflow:hidden}
+.aud .ap{order:2;width:30px;height:30px;border-radius:50%;border:0;background:var(--deep);color:var(--paper);display:grid;place-items:center;padding:0}
+.aud .ap svg{width:13px;height:13px;fill:currentColor}
+.aud .ap .pa,.aud.on .ap .pl{display:none}
+.aud.on .ap .pa{display:block}
+.aud .at{display:grid;line-height:1.35;text-align:start}
+.aud .at b{font-size:11.5px;color:var(--deep);font-weight:600}
+.aud .at small{font-size:9.5px;color:var(--mute)}
+.aud .abar{position:absolute;inset-inline:10px;bottom:4px;height:2px;border-radius:2px;background:light-dark(rgba(74,97,130,.12),rgba(233,225,204,.12))}
+.aud .abar i{display:block;height:100%;width:0;border-radius:2px;background:var(--deep)}
+body:not(.v-day) .aud{display:none}
 .pact h2::before{transform:translateY(-.22em)}
 #dTitle{color:var(--deep)}
 .intro h2,.pact h2{display:flex;align-items:center;gap:10px}
@@ -115,6 +126,7 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 <p>فلنجعل من هذه الأيام فرصةً لتهيئة قلوبنا لهذا العيد. لعلّنا نصل إليه وقد تركنا ذنبًا، أو أصلحنا خُلُقًا، أو أصبحنا أشدّ حرصًا على طاعة الله.</p>
 </section>
 <button class="zad" id="zadBtn" data-zad="1" aria-label="زاد السائرين — عبارة اليوم"><span><span class="zt"><span class="zr"></span><b>زاد السائرين</b></span><small>نفحاتٌ من الحكمة، وإشراقاتٌ من المعرفة، وزادٌ يعين الروح على المسير إلى الله</small></span><span class="zc"><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><svg viewBox="0 0 7 12"><path d="M5.5,1.5 L1.5,6 L5.5,10.5"/></svg><span class="zdot"></span></span></button>
+<div class="aud" id="audBox"><button class="ap" id="audBtn" aria-label="تشغيل الأدعية"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button><span class="at"><b>استمع إلى الأدعية</b><small id="audT">أدعية شهر رجب</small></span><i class="abar"><i id="audP"></i></i><audio id="aud" preload="none" src="rajab-duas.mp3"></audio></div>
 </header>
 
 <style>
@@ -395,7 +407,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 
 <div id="toast" style="position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60"></div>
 
-<script src="data.js?v=56"></script>
+<script src="data.js?v=57"></script>
 <script>
 {
 const R = window.RAJAB;
@@ -768,6 +780,30 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
   if (last === String(d)) return;
   setTimeout(() => window.showZadPop(d), 500);
+})();
+</script>
+<script>
+(() => {
+  const box = document.getElementById('audBox'), au = document.getElementById('aud'), t = document.getElementById('audT'), pb = document.getElementById('audP');
+  if (!box || !au) return;
+  const K = 'rihla-aud-pos', ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const fmt = x => { x = Math.max(0, Math.floor(x || 0)); return ar(Math.floor(x / 60)) + ':' + ar(String(x % 60).padStart(2, '0')); };
+  const cache = () => { try { navigator.serviceWorker && navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('audio')); } catch (e) {} };
+  let pos = 0; try { pos = +localStorage.getItem(K) || 0; } catch (e) {}
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) setTimeout(cache, 4000);
+  document.getElementById('audBtn').onclick = () => {
+    if (au.paused) { if (pos && !au.currentTime) { au.preload = 'auto'; au.addEventListener('loadedmetadata', () => { if (pos < au.duration - 5) au.currentTime = pos; }, {once: true}); } au.play().catch(() => {}); cache(); }
+    else au.pause();
+  };
+  au.addEventListener('play', () => box.classList.add('on'));
+  au.addEventListener('pause', () => box.classList.remove('on'));
+  au.addEventListener('ended', () => { box.classList.remove('on'); pos = 0; try { localStorage.removeItem(K); } catch (e) {} t.textContent = 'أدعية شهر رجب'; pb.style.width = 0; });
+  let last = 0;
+  au.addEventListener('timeupdate', () => {
+    const d = au.duration || 0; if (d) { pb.style.width = (au.currentTime / d * 100) + '%'; t.textContent = fmt(au.currentTime) + ' / ' + fmt(d); }
+    if (Math.abs(au.currentTime - last) > 3) { last = au.currentTime; pos = last; try { localStorage.setItem(K, String(Math.floor(last))); } catch (e) {} }
+  });
+  if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({title: 'أدعية شهر رجب', artist: 'جهاد الحداد', album: 'رحلةٌ نحو النور', artwork: [{src: 'icon-512.png', sizes: '512x512', type: 'image/png'}]}); } catch (e) {} }
 })();
 </script>
 </body>
