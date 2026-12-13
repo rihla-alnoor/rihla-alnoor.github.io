@@ -754,7 +754,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   document.getElementById('instX').onclick = () => close(1);
   document.getElementById('instL').onclick = () => close(1);
   el.addEventListener('click', e => { if (e.target === el) close(1); });
-  setTimeout(() => el.classList.add('show'), 500);
+  window.__popPending = true; setTimeout(() => el.classList.add('show'), 500);
 })();
 </script>
 <style>
@@ -794,7 +794,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   if (!standalone || !d) return;
   let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
   if (last === String(d)) return;
-  setTimeout(() => window.showZadPop(d), 500);
+  window.__popPending = true; setTimeout(() => window.showZadPop(d), 500);
 })();
 </script>
 <script>
@@ -845,11 +845,12 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   build(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { started = true; build(); return; }
   const open = () => !!document.querySelector('.inst.show');
+  if (!window.__popPending) { setTimeout(start, 150); return; }
   setTimeout(() => {
     if (!open()) return start();
     const mo = new MutationObserver(() => { if (!open()) { mo.disconnect(); setTimeout(start, 350); } });
     document.querySelectorAll('.inst').forEach(el => mo.observe(el, {attributes: true, attributeFilter: ['class']}));
-  }, 900);
+  }, 650);
 })();
 </script>
 </body>
