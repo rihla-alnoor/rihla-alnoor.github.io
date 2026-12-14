@@ -580,7 +580,7 @@ function footItem() {
       : `<button class="chk${v ? ' done' : ''}" data-tg="${p.k}">${v ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}${esc(p.l)}</button>`; }).join('');
 }
 function zadFor(d) { const Z = R.zad || {}; let k = Math.max(1, d || 1); while (k > 0 && !Z[k]) k--; if (!Z[k]) { k = Math.min(...Object.keys(Z).map(Number)); } return Z[k] ? {d:k, z:Z[k]} : null; }
-function zadCard(z) { const hasL = z.l && z.l.length; return `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${hasL && (z.n || z.q) ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}${z.t ? `<p class="zt2">${esc(z.t)}</p>` : ''}</div>`; }
+function zadCard(z) { const hasL = z.l && z.l.length; return `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${hasL && (z.n || z.q) ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.t ? `<p class="zt2">${esc(z.t)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}</div>`; }
 function openZad(day) {
   const today = curDay || 1, x = zadFor(day || today); cur = {k:'zad'};
   $('#shTag').textContent = x ? ar(x.d) + ' رجب' : '';
@@ -795,7 +795,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   window.showZadPop = d => {
     d = d || 1; const x = RJ.zad(d), ar = RJ.ar, esc = RJ.esc; if (!x || !x.z) return false; const z = x.z; cd = d;
     document.getElementById('zpTag').textContent = ar(d) + ' رجب';
-    document.getElementById('zpB').innerHTML = `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${(z.l && z.l.length) && (z.n || z.q) ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}${z.t ? `<p class="zt2">${esc(z.t)}</p>` : ''}</div>`;
+    document.getElementById('zpB').innerHTML = `<div class="zcard"><i></i>${(z.l || []).map((t, i) => `<p class="${i ? 'big' : ''}">${esc(t)}</p>`).join('')}${(z.l && z.l.length) && (z.n || z.q) ? '<hr>' : ''}${z.n ? `<p>${esc(z.n)}</p>` : ''}${z.q ? `<p class="zq">${esc(z.q)}</p>` : ''}${z.t ? `<p class="zt2">${esc(z.t)}</p>` : ''}${z.src ? `<small>${esc(z.src)}</small>` : ''}</div>`;
     el.classList.add('show'); return true;
   };
   document.getElementById('zpX').onclick = close;
