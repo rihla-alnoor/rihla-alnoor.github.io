@@ -327,7 +327,7 @@ body:not(.v-day) .aud{display:none}
 .install{font-size:13px;color:var(--mute);line-height:1.7;margin:0}
 </style>
 <section class="view" id="v-month">
-<div class="sec"><h3>خريطة الشهر</h3><span id="mSum"></span></div>
+<div class="sec"><h3>خريطة الشهر</h3></div>
 <div class="map" id="map"></div>
 <div class="sec" style="margin-top:26px"><h3>مناسبات شهر رجب</h3><span>اضغط لفتح اليوم</span></div>
 <div class="olist" id="olist"></div>
@@ -554,7 +554,6 @@ function renderMonth() {
   $('#map').innerHTML = WK.map((w, i) => `<div class="wk${i === 6 ? ' fr' : ''}">${w}</div>`).join('') + '<div></div>'.repeat(lead) + Array.from({length:30}, (_, i) => { const d = i + 1, p = dayPct(d); return `<div class="mcw"><button class="mc${p >= 1 ? ' full' : ''}${d >= 13 && d <= 15 && p < 1 ? ' bid' : ''}${fr.includes(d) ? ' fri' : ''}${d === curDay ? ' now' : ''}" style="--p:${p * 100}%" data-go="${d}" aria-label="${esc(wName(d))} ${d} رجب"><span>${ar(d)}</span>${occOf(d).length ? '<span class="od"></span>' : ''}</button></div>`; }).join('');
   $('#olist').innerHTML = OCC.map(o => `<button class="orow${o.d === curDay ? ' now' : ''}" data-go="${o.d}"><span class="od2"><b>${ar(o.d)}</b><i>رجب</i></span><span class="oi ${o.k}" title="${OKN[o.k]}">${OIC[o.k]}</span><p>${esc(o.t)}<small style="display:block;color:var(--mute);font-size:13px">${esc(wName(o.d) + ' ' + gName(o.d))}</small></p></button>`).join('');
   let full = 0, fast = 0, salat = 0; for (let d = 1; d <= 30; d++) { if (dayPct(d) >= 1) full++; if ((S.d[d] || {})['fast.f']) fast++; if ((S.d[d] || {})['salat.p']) salat++; }
-  $('#mSum').textContent = 'تمّ برنامج ' + ar(full) + ' من ٣٠ يومًا';
   const st = [['الاستغفار (الصيغة الثالثة)', total('i3'), 1000], ['التهليل', total('th'), 1000], ['سورة التوحيد', total('tw'), 1000], ['الاستغفار (الصيغة الثانية)', total('i2'), 3000], ['أيام الصيام', fast, 30], ['صلاة الليالي (ركعتان)', salat, 30], ['جُمَع رجب', fr.filter(d => S.fr[d]).length, fr.length]];
   $('#stats').innerHTML = st.map(([l, v, m]) => `<div class="st"><small>${l}</small><b>${ar(v)}</b> <em>من ${ar(m)}</em><div class="bar"><i style="width:${Math.min(100, v / m * 100)}%"></i></div></div>`).join('');
   $('#offV').textContent = (S.adj > 0 ? '+' : '') + ar(S.adj || 0);
