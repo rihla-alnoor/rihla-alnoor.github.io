@@ -89,6 +89,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
+.band{animation:bandUp 7s linear infinite}
+@keyframes bandUp{from{background-position:center 0}to{background-position:center calc(var(--bw) * -1.6)}}
+@media (prefers-reduced-motion:reduce){.band{animation:none}}
 .zlist{margin:18px 4px 6px;display:grid;gap:8px}.zlist b{font:600 13px "Readex Pro";color:var(--mute)}.zlist>div{display:flex;flex-wrap:wrap;gap:8px}
 .zl{border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:99px;padding:6px 14px;font:500 13px "Readex Pro"}.zl.on{background:var(--deep);color:var(--paper);border-color:var(--deep)}
 .zcard .zq{white-space:pre-line}
