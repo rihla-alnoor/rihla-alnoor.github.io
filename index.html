@@ -164,8 +164,8 @@ body:not(.v-day) .aud{display:none}
 .tday p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .days{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
-.dc{flex:none;scroll-snap-align:center;width:50px;height:66px;border-radius:25px 25px 14px 14px;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;padding:8px 0 4px;position:relative}
-.dc i{font-style:normal;font-size:11px;color:var(--mute)}
+.dc{flex:none;scroll-snap-align:center;width:54px;height:66px;border-radius:25px 25px 14px 14px;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;padding:8px 0 4px;position:relative}
+.dc i{font-style:normal;font-size:9.5px;letter-spacing:-.2px;white-space:nowrap;color:var(--mute)}
 .dc b{font-size:18px;font-weight:600;line-height:1}
 .dc s{position:absolute;bottom:5px;width:22px;height:4px;border-radius:4px;background:var(--line);text-decoration:none;overflow:hidden}
 .dc s::after{content:"";position:absolute;inset:0;inset-inline-end:auto;width:var(--p);background:var(--deep)}
@@ -280,7 +280,7 @@ body:not(.v-day) .aud{display:none}
 
 <style>
 .map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 6px;background:var(--paper);border-radius:24px;padding:14px 10px}
-.wk{text-align:center;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:-.2px;white-space:nowrap;overflow:visible;color:var(--mute);padding-bottom:2px}
+.wk{text-align:center;font-size:clamp(8px,2.3vw,12px);letter-spacing:-.2px;white-space:nowrap;overflow:visible;color:var(--mute);padding-bottom:2px}
 .wk.fr{color:var(--deep);font-weight:600}
 .mcw{display:grid;justify-items:center;gap:2px}
 .mcw small{font-size:10.5px;color:var(--mute);line-height:1.2;white-space:nowrap}
@@ -465,7 +465,8 @@ function calc() {
 calc();
 const dateOf = d => addD(start, d - 1);
 const wd = d => dateOf(d).getDay();
-const wName = d => dateOf(d).toLocaleDateString('ar-EG', {weekday:'long'});
+const WDN = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const wName = d => WDN[dateOf(d).getDay()];
 const gName = d => d >= 1 ? ar(d) + ' رجب' : 'آخر جمادى الآخرة';
 const fridays = () => { const a = []; for (let d = 1; d <= 30; d++) if (wd(d) === 5) a.push(d); return a; };
 const firstFri = () => fridays()[0];
@@ -513,7 +514,7 @@ function renderHead() {
   else h.textContent = 'انقضى رجب — تقبّل الله أعمالكم';
 }
 function renderDays() {
-  $('#days').innerHTML = Array.from({length:30}, (_, i) => { const d = i + 1; return `<button class="dc${d === sel ? ' on' : ''}${d === curDay ? ' now' : ''}" data-d="${d}" role="tab" aria-selected="${d === sel}" aria-label="يوم ${d}"><i>${esc(wName(d).replace('ال', '').slice(0, 5))}</i><b>${ar(d)}</b><s style="--p:${Math.round(dayPct(d) * 100)}%"></s></button>`; }).join('');
+  $('#days').innerHTML = Array.from({length:30}, (_, i) => { const d = i + 1; return `<button class="dc${d === sel ? ' on' : ''}${d === curDay ? ' now' : ''}" data-d="${d}" role="tab" aria-selected="${d === sel}" aria-label="يوم ${d}"><i>${esc(wName(d))}</i><b>${ar(d)}</b><s style="--p:${Math.round(dayPct(d) * 100)}%"></s></button>`; }).join('');
   const c = $('#days .on'), dp = $('#days'); if (c && dp) { const pr = dp.getBoundingClientRect(), cr = c.getBoundingClientRect(); dp.scrollLeft += (cr.left + cr.width / 2) - (pr.left + pr.width / 2); }
 }
 const ORD = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
@@ -548,7 +549,7 @@ function renderAll() {
 }
 function renderMonth() {
   const fr = fridays();
-  const WK = ['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+  const WK = ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
   const lead = (wd(1) + 1) % 7;
   $('#map').innerHTML = WK.map((w, i) => `<div class="wk${i === 6 ? ' fr' : ''}">${w}</div>`).join('') + '<div></div>'.repeat(lead) + Array.from({length:30}, (_, i) => { const d = i + 1, p = dayPct(d); return `<div class="mcw"><button class="mc${p >= 1 ? ' full' : ''}${d >= 13 && d <= 15 && p < 1 ? ' bid' : ''}${fr.includes(d) ? ' fri' : ''}${d === curDay ? ' now' : ''}" style="--p:${p * 100}%" data-go="${d}" aria-label="${esc(wName(d))} ${d} رجب"><span>${ar(d)}</span>${occOf(d).length ? '<span class="od"></span>' : ''}</button></div>`; }).join('');
   $('#olist').innerHTML = OCC.map(o => `<button class="orow${o.d === curDay ? ' now' : ''}" data-go="${o.d}"><span class="od2"><b>${ar(o.d)}</b><i>رجب</i></span><span class="oi ${o.k}" title="${OKN[o.k]}">${OIC[o.k]}</span><p>${esc(o.t)}<small style="display:block;color:var(--mute);font-size:13px">${esc(wName(o.d) + ' ' + gName(o.d))}</small></p></button>`).join('');
