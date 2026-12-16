@@ -89,7 +89,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
-.ck:has(.pc){background-size:66% auto;background-position:50% 46%}
+.ck.part{background-image:none!important}
+.ck.part .pc{transform:none!important;inset:0;width:100%!important;height:100%!important}
 .zlist{margin:18px 4px 6px;display:grid;gap:8px}.zlist b{font:600 13px "Readex Pro";color:var(--mute)}.zlist>div{display:flex;flex-wrap:wrap;gap:8px}
 .zl{border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:99px;padding:6px 14px;font:500 13px "Readex Pro"}.zl.on{background:var(--deep);color:var(--paper);border-color:var(--deep)}
 .zcard .zq{white-space:pre-line}
@@ -527,7 +528,7 @@ function renderToday() {
   $('#occ').innerHTML = oc.length ? '<h4>مناسبات اليوم</h4>' + oc.map(occHTML).join('') : '';
   $('#alerts').innerHTML = alertsFor(sel).map(a => `<button class="alert" ${a.ev ? `data-ev="${a.ev}"` : 'data-fr="1"'}><span class="sunb"></span><span><b>${esc(a.t)}</b><span>${esc(a.s)}</span></span></button>`).join('');
 }
-function ckHTML(f) { const r = 20, c = 2 * Math.PI * r; return `<span class="ck">${f > 0 && f < 1 ? `<svg class="pc" viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" stroke-linecap="round"/></svg>` : ''}${TICK}</span>`; }
+function ckHTML(f) { const r = 20, c = 2 * Math.PI * r; const part = f > 0 && f < 1; return `<span class="ck${part ? ' part' : ''}">${part ? `<svg class="pc" viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" stroke-linecap="round" transform="rotate(-90 22 22)"/><g transform="translate(22 22) scale(.58) translate(-24 -23.5)" fill="none" stroke="var(--deep)" stroke-width="2.3" stroke-linejoin="round"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(-56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36)"/><circle cx="24" cy="38" r="3.2" fill="var(--deep)" stroke="none"/></g></svg>` : ''}${TICK}</span>`; }
 function partsLabel(it, d) {
   return it.parts.map(p => { const v = (S.d[d] || {})[it.id + '.' + p.k]; return p.c ? `${p.l} ${ar(v || 0)}/${ar(p.c)}` : (v ? '✓ ' : '') + p.l; }).join(' · ');
 }
