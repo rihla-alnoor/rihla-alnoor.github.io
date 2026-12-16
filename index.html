@@ -89,9 +89,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
-.band{--tw:calc(var(--bw) - 4px);background-size:var(--tw) calc(var(--tw) * 1.6);animation:bandUp 7s linear infinite}
-@keyframes bandUp{from{background-position:center 0}to{background-position:center calc(var(--tw) * -1.6)}}
-@media (prefers-reduced-motion:reduce){.band{animation:none}}
+.band{--tw:calc(var(--bw) - 4px);background:none!important;overflow:hidden;filter:none!important}
+.band::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + var(--tw) * 1.6);background:var(--band) center top/var(--tw) calc(var(--tw) * 1.6) repeat-y;opacity:.95;will-change:transform;animation:bandUp 7s linear 1.2s infinite}
+.band::after{content:"";position:absolute;inset:0;box-shadow:inset 3px 0 0 -1px light-dark(#f5f0e4,#e9e1cc),inset -3px 0 0 -1px light-dark(#f5f0e4,#e9e1cc)}
+@keyframes bandUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(var(--tw) * -1.6),0)}}
+@media (prefers-reduced-motion:reduce){.band::before{animation:none}}
 .zlist{margin:18px 4px 6px;display:grid;gap:8px}.zlist b{font:600 13px "Readex Pro";color:var(--mute)}.zlist>div{display:flex;flex-wrap:wrap;gap:8px}
 .zl{border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:99px;padding:6px 14px;font:500 13px "Readex Pro"}.zl.on{background:var(--deep);color:var(--paper);border-color:var(--deep)}
 .zcard .zq{white-space:pre-line}
