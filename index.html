@@ -89,9 +89,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
-.zwrap{display:flex;flex-direction:column;gap:16px}.zmain{min-width:0}
-.zlist{display:flex;flex-direction:column;gap:8px;margin:0 2px 6px}.zlist b{font:600 13px "Readex Pro";color:var(--mute)}.zlist>div{display:flex;flex-direction:column;gap:8px}
-.zl{width:100%;text-align:start;border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:14px;padding:11px 16px;font:500 14px "Readex Pro"}.zl.on{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+.zlist{margin:18px 4px 6px;display:grid;gap:8px}.zlist b{font:600 13px "Readex Pro";color:var(--mute)}.zlist>div{display:flex;flex-wrap:wrap;gap:8px}
+.zl{border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:99px;padding:6px 14px;font:500 13px "Readex Pro"}.zl.on{background:var(--deep);color:var(--paper);border-color:var(--deep)}
 .zcard .zq{white-space:pre-line}
 .zcard .zt2{margin:12px 0 0;font:700 19px/1.6 Amiri,serif;color:var(--deep)}
 .grab{position:absolute;top:6px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:light-dark(rgba(74,97,130,.28),rgba(233,225,204,.3));z-index:2;pointer-events:none}
@@ -590,7 +589,7 @@ function openZad(day) {
   const z = x && x.z, Z = R.zad || {};
   const days = Object.keys(Z).map(Number).filter(d => d <= today).sort((a, b) => b - a);
   const list = days.length > 1 ? `<div class="zlist"><b>عبارات الأيام</b><div>${days.map(d => `<button class="zl${x && d === x.d ? ' on' : ''}" data-zd="${d}">${d === today ? 'اليوم' : ar(d) + ' رجب'}</button>`).join('')}</div></div>` : '';
-  $('#shB').innerHTML = list ? `<div class="zwrap"><div class="zmain">${z ? zadCard(z) : ''}</div>${list}</div>` : (z ? zadCard(z) : '');
+  $('#shB').innerHTML = (z ? zadCard(z) : '') + list;
   $('#shB').querySelectorAll('[data-zd]').forEach(b => b.onclick = () => { openZad(+b.dataset.zd); $('#shB').scrollTop = 0; });
   $('#shF').innerHTML = '';
   S.zr = today; save(); $('#zadBtn').classList.add('read'); if (!$('#sheet').classList.contains('on')) show();
