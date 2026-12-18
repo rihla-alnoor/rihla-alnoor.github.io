@@ -913,7 +913,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   setTimeout(() => fetch(`https://abacus.jasoncameron.dev/${mode}/${ns}/${key}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || typeof j.value !== 'number') return;
     if (mode === 'hit') try { localStorage.setItem(K, key); } catch (e) {}
-    el.textContent = 'زوّار اليوم: ' + ar(j.value); el.hidden = false;
+    el.textContent = ar(j.value); el.hidden = false;
   }).catch(() => {}), 2500);
 })();
 </script>
