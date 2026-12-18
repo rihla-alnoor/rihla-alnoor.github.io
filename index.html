@@ -89,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
+.vc{margin:14px 0 4px;text-align:center;font-size:10px;color:var(--cream);opacity:.55;letter-spacing:.2px}
 .ck.part{background-image:none!important}
 .ck.part .pc{transform:none!important;inset:0;width:100%!important;height:100%!important}
 .zlist{margin:18px 4px 6px;display:grid;gap:8px}.zlist b{font:600 13px "Readex Pro";color:var(--mute)}.zlist>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -339,6 +340,7 @@ body:not(.v-day) .aud{display:none}
 <div class="row"><p id="syncTxt">تقدّمك محفوظ على هذا الجهاز.</p></div>
 <p class="install"><b>تثبيته على الجوال:</b> في آيفون افتح الرابط في سفاري ثمّ «مشاركة» ← «إضافة إلى الشاشة الرئيسية». في أندرويد افتحه في كروم ثمّ القائمة ⋮ ← «تثبيت التطبيق». يُحفظ تقدّمك على جهازك.</p>
 </div>
+<p class="vc" id="vc" hidden></p>
 </section>
 
 <style>
@@ -899,6 +901,20 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     }
   };
   pn.addEventListener('touchend', end); pn.addEventListener('touchcancel', end);
+})();
+</script>
+<script>
+(() => {
+  const el = document.getElementById('vc'); if (!el || !/github\.io$/.test(location.hostname)) return;
+  const d = new Date(), key = 'd-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const K = 'rihla-vc', ns = 'rihla-alnoor-github-io';
+  let seen = ''; try { seen = localStorage.getItem(K) || ''; } catch (e) {}
+  const mode = seen === key ? 'get' : 'hit', ar = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+  setTimeout(() => fetch(`https://abacus.jasoncameron.dev/${mode}/${ns}/${key}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || typeof j.value !== 'number') return;
+    if (mode === 'hit') try { localStorage.setItem(K, key); } catch (e) {}
+    el.textContent = 'زوّار اليوم: ' + ar(j.value); el.hidden = false;
+  }).catch(() => {}), 2500);
 })();
 </script>
 </body>
