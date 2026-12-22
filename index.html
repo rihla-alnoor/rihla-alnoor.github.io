@@ -99,10 +99,9 @@ body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 
 @keyframes ftw{0%,100%{opacity:.45;transform:scale(.8);filter:none}50%{opacity:1;transform:scale(1.3);filter:brightness(1.15) drop-shadow(0 0 3px rgba(255,214,120,1)) drop-shadow(0 0 7px rgba(240,190,90,.8))}}
 @media (prefers-reduced-motion:reduce){.feast .fro{animation:none}}
-.feast .fsnd{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin:12px auto 0;padding:6px 16px 6px 14px;border-radius:99px;border:1px solid rgba(201,161,78,.6);background:rgba(255,250,236,.75);color:#8a6a2c;font:600 12.5px "Readex Pro";box-shadow:0 4px 12px -8px rgba(150,110,40,.6)}
-.feast .fsnd span{display:inline;font-size:12.5px;color:#8a6a2c}
-.feast .fsnd svg{width:14px;height:14px;fill:#c9a14e;stroke:#c9a14e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.feast .fsnd .pa{display:none;fill:none}.feast .fsnd.on .pa{display:block}.feast .fsnd.on .pl{display:none}
+.feast .fsnd{position:absolute;top:13px;right:13px;z-index:2;width:28px;height:28px;padding:0;border-radius:50%;border:0;background:rgba(201,161,78,.16);display:grid;place-items:center}
+.feast .fsnd svg{width:15px;height:15px;fill:none;stroke:#8a6a2c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feast .fsnd .w{display:none}.feast .fsnd.on .w{display:block}.feast .fsnd.on .m{display:none}
 .feast .fsnd.on{animation:fsp 1.6s ease-in-out infinite}
 .zcard .zx{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:start;font-size:15px;line-height:1.8;color:var(--ink)}.zcard .zx p{margin:0}.zcard .zx ul{margin:6px 0;padding-inline-start:20px}.zcard .zx li{list-style:disc;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;margin:0!important;font-size:15px;line-height:1.8;color:var(--ink)}.zcard .zx ul{padding-inline-start:4px!important;list-style:none}.zcard .zx li{display:block!important;list-style:none}.zcard .zx li::before{content:"•";color:#c9a96a;font-weight:700;margin-inline-end:8px}.zcard .zx .ze{font-weight:600;color:var(--deep);margin-top:6px}
 .vc{margin:14px 0 4px;text-align:center;font-size:10px;color:var(--cream);opacity:.55;letter-spacing:.2px}
@@ -516,7 +515,7 @@ function evDay(ev) {
   if (ev.night) return {d:ev.night - 1, lab:'ليلة ' + ar(ev.night) + ' رجب', eve:true};
   return {d:ev.day, lab:'يوم ' + ar(ev.day) + ' رجب'};
 }
-const FEAST = `<div class="feast" role="note"><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><svg class="fr fbl" viewBox="-6 -4 60 50" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><g transform="translate(24,36)"><g class="pL"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g><g transform="translate(24,36)"><g class="pR"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g><g transform="translate(24,36)"><g class="pC"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg><small>ليلة بُشرى وسرور</small><b>ولادة أمير المؤمنين</b><strong>عليّ بن أبي طالب (عليه السلام)</strong><span>ليلة ١٣ رجب</span><span>وُلد في جوف الكعبة المشرّفة</span><button class="fsnd" type="button" aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M8 5.5v13M16 5.5v13"/></svg><span>استمع</span></button></div>`;
+const FEAST = `<div class="feast" role="note"><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><svg class="fr fbl" viewBox="-6 -4 60 50" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><g transform="translate(24,36)"><g class="pL"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g><g transform="translate(24,36)"><g class="pR"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g><g transform="translate(24,36)"><g class="pC"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg><small>ليلة بُشرى وسرور</small><b>ولادة أمير المؤمنين</b><strong>عليّ بن أبي طالب (عليه السلام)</strong><span>ليلة ١٣ رجب</span><span>وُلد في جوف الكعبة المشرّفة</span><button class="fsnd" type="button" aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="m" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>`;
 function alertsFor(d) {
   const out = [];
   const ff = firstFri(); if (ff === 1 && d === 1) out.push({t:'ليلة الرغائب: ليلة الجمعة ١ رجب', s:'مساء ' + wName(0) + ' ' + gName(0) + ' — بين العشاءين', ev:'rg'});
@@ -796,7 +795,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 <audio id="fpA" src="mawlid.mp3" preload="auto" playsinline></audio>
 <script>
 (() => {
-  { const a = document.getElementById('fpA'), sync = () => document.querySelectorAll('.feast .fsnd').forEach(b => { b.classList.toggle('on', !a.paused); const t = b.querySelector('span'), v = a.paused ? 'استمع' : 'إيقاف'; if (t.textContent !== v) t.textContent = v; });
+  { const a = document.getElementById('fpA'), sync = () => document.querySelectorAll('.feast .fsnd').forEach(b => { b.classList.toggle('on', !a.paused); });
     ['play', 'pause', 'ended'].forEach(e => a.addEventListener(e, sync));
     document.addEventListener('click', e => { const b = e.target.closest('.feast .fsnd'); if (!b || b.closest('#fpop')) return; e.stopPropagation(); if (a.paused) { if (a.ended) a.currentTime = 0; a.volume = 1; const m = document.getElementById('aud'); if (m && !m.paused) m.pause(); a.play().catch(() => {}); } else a.pause(); });
     new MutationObserver(sync).observe(document.body, {childList: true, subtree: true}); }
