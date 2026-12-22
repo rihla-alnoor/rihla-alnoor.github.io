@@ -755,7 +755,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 .inst .later{margin-top:6px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>
-#fpop .ib2.feast{margin:0;max-width:340px;padding:34px 16px 14px;border-radius:26px;animation:instu .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 60px -20px rgba(20,30,50,.6),inset 0 0 0 1px rgba(214,176,106,.55),inset 0 0 0 5px #fbf3dc,inset 0 0 0 5.6px rgba(201,161,78,.25)}
+#fpop .ib2.feast{margin:0;max-width:340px;padding:34px 16px 20px;border-radius:26px;animation:instu .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 60px -20px rgba(20,30,50,.6),inset 0 0 0 1px rgba(214,176,106,.55),inset 0 0 0 5px #fbf3dc,inset 0 0 0 5.6px rgba(201,161,78,.25)}
 #fpop .x{background:rgba(201,161,78,.16);color:#8a6a2c;z-index:2}
 #fpop .fr{top:6px;width:42px;height:35px;margin-left:-21px;animation:fbg 3.2s ease-in-out infinite}
 #fpop .pL{transform:rotate(-56deg);animation:fbL 3.2s ease-in-out infinite}#fpop .pR{transform:rotate(56deg);animation:fbR 3.2s ease-in-out infinite}#fpop .pC{animation:fbC 3.2s ease-in-out infinite}
@@ -786,7 +786,6 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 <h3 class="fh" id="fpT">ولادة أمير المؤمنين (عليه السلام)</h3>
 <i class="fdv"></i>
 <div class="fq" id="fpB"></div>
-<button class="go" id="fpGo">ابدأ بالأعمال الآن</button>
 </div></div>
 <audio id="fpA" src="mawlid.mp3" preload="auto" playsinline></audio>
 <script>
@@ -821,11 +820,10 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   a.addEventListener('pause', () => sb.classList.add('off')); a.addEventListener('ended', () => sb.classList.add('off'));
   const stop = () => { clearInterval(fade); if (a.paused) return; fade = setInterval(() => { a.volume = Math.max(0, a.volume - .12); if (a.volume <= .02) { clearInterval(fade); a.pause(); a.currentTime = 0; a.volume = 1; } }, 30); };
   const close = () => { if (!open) return; open = false; stop(); el.classList.remove('show'); document.removeEventListener('pointerdown', arm, true); window.__fpOn = false; const q = window.__fpAfter || []; window.__fpAfter = []; q.forEach(f => setTimeout(f, 350)); };
-  const arm = e => { if (!open || !a.paused || e.target.closest('#fpX,#fpGo,#fpS')) return; play(); };
+  const arm = e => { if (!open || !a.paused || e.target.closest('#fpX,#fpS')) return; play(); };
   sb.onclick = () => { if (a.paused) { if (a.ended) a.currentTime = 0; play(); } else { a.pause(); } };
   document.getElementById('fpX').onclick = close;
   el.addEventListener('click', e => { if (e.target === el) close(); });
-  document.getElementById('fpGo').onclick = () => { close(); const n = document.querySelector('.nav [data-v=day]'); if (n && !n.classList.contains('on')) n.click(); setTimeout(() => { const l = document.getElementById('dayList'); if (l) l.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 80); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); });
   window.__fpOn = true; window.__popPending = true;
   setTimeout(() => { el.classList.add('show'); play(); document.addEventListener('pointerdown', arm, true); }, 450);
