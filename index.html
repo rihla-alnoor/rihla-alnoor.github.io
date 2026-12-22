@@ -754,6 +754,78 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 .inst .go{margin-top:10px;width:100%;height:40px;border:0;border-radius:99px;background:var(--deep);color:var(--paper);font:600 15px "Readex Pro";display:none}
 .inst .later{margin-top:6px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>
+#fpop .ib2.feast{margin:0;max-width:340px;padding:34px 16px 14px;border-radius:26px;animation:instu .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 60px -20px rgba(20,30,50,.6),inset 0 0 0 1px rgba(214,176,106,.55),inset 0 0 0 5px #fbf3dc,inset 0 0 0 5.6px rgba(201,161,78,.25)}
+#fpop .x{background:rgba(201,161,78,.16);color:#8a6a2c;z-index:2}
+#fpop .fr{top:10px}
+#fpop .fh{margin:2px 0 0;font:700 clamp(19px,5.4vw,23px)/1.5 Amiri,serif;color:#4a6182}
+#fpop .fdv{display:block;width:64%;height:1px;margin:10px auto 12px;background:linear-gradient(90deg,transparent,rgba(201,161,78,.7),transparent)}
+#fpop .fq{position:relative;z-index:2;max-height:52vh;overflow:auto;padding:0 4px}
+#fpop .fw{display:block;margin:0 0 6px;font:600 12px "Readex Pro";color:#a8843c}
+#fpop .ft{margin:0;font:700 clamp(17px,4.8vw,20px)/1.9 Amiri,serif;color:#5a4524}
+#fpop .ft.lg{font-size:clamp(15px,4.2vw,17px);line-height:1.9;text-align:justify;text-align-last:center}
+#fpop .fs{display:block;margin-top:10px;font-size:11.5px;color:#9a7f52}
+#fpop .go{display:block;position:relative;z-index:2;margin-top:14px;background:#4a6182;color:#fbf3dc}
+#fpop .snd{position:absolute;top:10px;right:10px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:rgba(201,161,78,.16);display:grid;place-items:center;padding:0}
+#fpop .snd svg{width:15px;height:15px;fill:none;stroke:#8a6a2c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fpop .snd .w{transition:opacity .2s}#fpop .snd.off .w{opacity:0}#fpop .snd:not(.off) .m{display:none}
+#fpop .snd:not(.off){animation:fsp 1.6s ease-in-out infinite}
+@keyframes fsp{50%{box-shadow:0 0 0 5px rgba(201,161,78,.14)}}
+</style>
+<div class="inst" id="fpop" role="dialog" aria-modal="true" aria-labelledby="fpT"><div class="ib2 feast">
+<em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em>
+<button class="x" id="fpX" aria-label="إغلاق">×</button>
+<button class="snd off" id="fpS" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="m" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<svg class="fr" viewBox="-3 -1 54 46" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(-56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36)"/></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg>
+<small>ليلة بُشرى وسرور</small>
+<h3 class="fh" id="fpT">ولادة أمير المؤمنين (عليه السلام)</h3>
+<i class="fdv"></i>
+<div class="fq" id="fpB"></div>
+<button class="go" id="fpGo">ابدأ بالأعمال الآن</button>
+</div></div>
+<audio id="fpA" src="mawlid.mp3" preload="auto" playsinline></audio>
+<script>
+(() => {
+  const END = Date.parse('2026-12-23T17:00:00+03:00');
+  const el = document.getElementById('fpop'); if (!el || Date.now() >= END) return;
+  const P = 'عن النبي الأكرم (صلّى الله عليه وآله)', S = 'عن الإمام جعفر الصادق (عليه السلام)', B = 'بحار الأنوار';
+  const N = [
+    [P, 'لو اجتمع الناس على حبّ عليّ بن أبي طالب، لما خلق الله عزّ وجلّ النار', B],
+    [P, 'والذي بعثني بالحقّ، لا يقبل الله من عبدٍ حسنة، حتى يسأله عن حبّ عليّ بن أبي طالب (عليه السلام)', B],
+    [P, 'عنوان صحيفة المؤمن يوم القيامة: حبّ عليّ بن أبي طالب (عليه السلام)', B],
+    [P, 'من أراد أن ينظر إلى آدم في علمه، وإلى نوح في حكمته، وإلى إبراهيم في حلمه، فلينظر إلى عليّ بن أبي طالب (عليه السلام)', B],
+    [P, 'النظر إلى عليّ بن أبي طالب (عليه السلام) عبادة، وذكره عبادة، ولا يقبل إيمان عبدٍ إلا بولايته والبراءة من أعدائه', B],
+    [P, 'لو أنّ الرياض أقلام، والبحر مداد، والجنّ حُسّاب، والإنس كُتّاب، ما أحصوا فضائل عليّ بن أبي طالب', B],
+    [P, 'زيّنوا مجالسكم بذكر عليّ بن أبي طالب', B],
+    [P, 'خلق الله من نور وجه عليّ بن أبي طالب (عليه السلام) سبعين ألف ملك، يستغفرون له ولشيعته ولمحبّيه إلى يوم القيامة', B],
+    [S, 'إنّ أبواب السماء لتُفتح عند دخول الزائر لأمير المؤمنين (عليه السلام)', 'بحار الأنوار، ج ٩٧، ص ٢٦٢'],
+    [S, 'بظهر الكوفة قبرٌ ما يلوذ به ذو عاهةٍ إلا شفاه الله', 'بحار الأنوار، ج ٩٧، ص ٢٦١'],
+    [S, 'من ترك زيارة أمير المؤمنين (عليه السلام) لم ينظر الله إليه، ألا تزورون من تزوره الملائكة والنبيّون', 'المقنعة، الشيخ المفيد: ٤٦٢'],
+    [S, 'من زار أمير المؤمنين (عليه السلام) عارفًا بحقّه، غير متجبّرٍ ولا متكبّر، كتب الله له أجر مائة ألف شهيد، وغفر الله له ما تقدّم من ذنبه وما تأخّر', 'بحار الأنوار، ج ٩٧، ص ٢٥٧'],
+    [S, 'من زار أمير المؤمنين ماشيًا كتب الله له بكلّ خطوةٍ حجّةً وعمرة، فإن رجع ماشيًا كتب له بكلّ خطوةٍ حجّتين وعمرتين', 'بحار الأنوار، ج ٩٧، ص ٢٦١'],
+    [S, 'ما يُطعم الله النار قدمًا تغبّرت في زيارة أمير المؤمنين (عليه السلام)، ماشيًا كان أو راكبًا', 'بحار الأنوار، ج ٢، ص ١٤٧'],
+    ['قال رسول الله (صلّى الله عليه وآله) لعليّ (عليه السلام)', 'يا عليّ، إنّ الله عزّ وجلّ قد زيّنك بزينةٍ لم يزيّن أحدًا من العباد بزينةٍ أحبّ إليه منها، وهي زينة الأبرار عند الله: الزهد في الدنيا، فجعلك لا ترزأ من الدنيا شيئًا، ولا ترزأ منك الدنيا شيئًا، ووهب لك حبّ المساكين، فجعلك ترضى بهم أتباعًا، ويرضون بك إمامًا. فطوبى لمن أحبّك وصدق فيك، وويلٌ لمن أبغضك وكذب عليك؛ فأمّا من أحبّك وصدق فيك فأولئك جيرانك في دارك وشركاؤك في جنّتك، وأمّا من أبغضك وكذب عليك فحقٌّ على الله أن يوقفه موقف الكذّابين', 'شرح الأخبار، ج ١، ص ١٥١']
+  ];
+  const K = 'rihla-fpop-last'; let last = -1; try { last = +(localStorage.getItem(K) ?? -1); } catch (e) {}
+  let i = Math.floor(Math.random() * N.length); if (i === last) i = (i + 1 + Math.floor(Math.random() * (N.length - 1))) % N.length;
+  try { localStorage.setItem(K, i); } catch (e) {}
+  const [w, t, s] = N[i];
+  document.getElementById('fpB').innerHTML = `<span class="fw">${w}:</span><p class="ft${t.length > 200 ? ' lg' : ''}">«${t}»</p><span class="fs">${s}</span>`;
+  const a = document.getElementById('fpA'), sb = document.getElementById('fpS'); a.volume = 1; let open = true, fade;
+  const play = () => { if (!open) return; a.play().then(() => sb.classList.remove('off')).catch(() => sb.classList.add('off')); };
+  a.addEventListener('pause', () => sb.classList.add('off')); a.addEventListener('ended', () => sb.classList.add('off'));
+  const stop = () => { clearInterval(fade); if (a.paused) return; fade = setInterval(() => { a.volume = Math.max(0, a.volume - .12); if (a.volume <= .02) { clearInterval(fade); a.pause(); a.currentTime = 0; a.volume = 1; } }, 30); };
+  const close = () => { if (!open) return; open = false; stop(); el.classList.remove('show'); document.removeEventListener('pointerdown', arm, true); window.__fpOn = false; const q = window.__fpAfter || []; window.__fpAfter = []; q.forEach(f => setTimeout(f, 350)); };
+  const arm = e => { if (!open || !a.paused || e.target.closest('#fpX,#fpGo,#fpS')) return; play(); };
+  sb.onclick = () => { if (a.paused) { if (a.ended) a.currentTime = 0; play(); } else { a.pause(); } };
+  document.getElementById('fpX').onclick = close;
+  el.addEventListener('click', e => { if (e.target === el) close(); });
+  document.getElementById('fpGo').onclick = () => { close(); const n = document.querySelector('.nav [data-v=day]'); if (n && !n.classList.contains('on')) n.click(); setTimeout(() => { const l = document.getElementById('dayList'); if (l) l.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 80); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); });
+  window.__fpOn = true; window.__popPending = true;
+  setTimeout(() => { el.classList.add('show'); play(); document.addEventListener('pointerdown', arm, true); }, 450);
+})();
+</script>
 <div class="inst" id="inst" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="ib2">
 <button class="x" id="instX" aria-label="إغلاق">×</button>
 <div class="ir"></div>
@@ -783,7 +855,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   document.getElementById('instX').onclick = () => close(1);
   document.getElementById('instL').onclick = () => close(1);
   el.addEventListener('click', e => { if (e.target === el) close(1); });
-  window.__popPending = true; setTimeout(() => el.classList.add('show'), 500);
+  window.__popPending = true; { const sh = () => el.classList.add('show'); if (window.__fpOn) (window.__fpAfter = window.__fpAfter || []).push(sh); else setTimeout(sh, 500); }
 })();
 </script>
 <style>
@@ -823,7 +895,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
   if (!standalone || !d) return;
   let last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
   if (last === d + ':' + ((RJ.zad(d) || {}).d || 0)) return;
-  window.__popPending = true; setTimeout(() => window.showZadPop(d), 500);
+  window.__popPending = true; { const sh = () => window.showZadPop(d); if (window.__fpOn) (window.__fpAfter = window.__fpAfter || []).push(sh); else setTimeout(sh, 500); }
 })();
 </script>
 <script>
