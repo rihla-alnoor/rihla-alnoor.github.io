@@ -89,11 +89,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
-.feast{grid-column:1/-1;display:block;width:100%;box-sizing:border-box;position:relative;overflow:hidden;margin:12px 0 4px;padding:30px 18px 30px;border-radius:22px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#fff8e6 0%,#f7ead0 55%,#efdcb4 100%);box-shadow:0 12px 28px -20px rgba(150,110,40,.5),inset 0 0 0 1px rgba(214,176,106,.55),inset 0 0 0 5px #fbf3dc,inset 0 0 0 5.6px rgba(201,161,78,.25);color:#5a4524}
-.feast .fr{position:absolute;top:8px;left:50%;width:34px;height:29px;margin-left:-17px}
-.feast small{display:block;margin-top:6px;font:600 12px "Readex Pro";letter-spacing:.5px;color:#a8843c}
-.feast b{display:block;margin:4px 0 0;font:700 clamp(20px,5.6vw,26px)/1.5 Amiri,serif;color:#4a6182}.feast strong{display:block;margin:0 0 8px;font:700 clamp(15px,4.2vw,19px)/1.5 Amiri,serif;color:#4a6182}
-.feast span{display:block;font-size:12.5px;color:#7a6440}
+.feast{grid-column:1/-1;display:block;width:100%;box-sizing:border-box;position:relative;overflow:hidden;margin:12px 0 4px;padding:30px 14px 30px 24%;border-radius:22px;text-align:center;background:#7d8ea6 url("feast.jpg") left center/cover no-repeat;box-shadow:0 14px 30px -18px rgba(40,55,80,.6),inset 0 0 0 1px rgba(232,205,140,.7),inset 0 0 0 5px rgba(255,255,255,.08),inset 0 0 0 5.6px rgba(232,205,140,.35);color:#fbf6e8}
+.feast .fr{position:absolute;top:8px;left:63%;width:34px;height:29px;margin-left:-17px;filter:drop-shadow(0 1px 3px rgba(40,55,80,.5))}
+.feast small{display:block;margin-top:6px;font:600 12px "Readex Pro";letter-spacing:.5px;color:#f3d58e;text-shadow:0 1px 4px rgba(40,55,80,.6)}
+.feast b{display:block;margin:4px 0 0;font:700 clamp(18px,5vw,25px)/1.5 Amiri,serif;color:#fffaf0;text-shadow:0 2px 8px rgba(40,55,80,.55)}.feast strong{display:block;white-space:nowrap;margin:0 0 8px;font:700 clamp(12.5px,3.5vw,18px)/1.5 Amiri,serif;color:#fffaf0;text-shadow:0 2px 8px rgba(40,55,80,.55)}
+.feast span{display:block;white-space:nowrap;font-size:clamp(9.5px,2.7vw,12px);line-height:1.6;color:#f3ead2;text-shadow:0 1px 4px rgba(40,55,80,.6)}
 .feast .fro{display:block;padding:0;position:absolute;z-index:1;border:0;border-radius:0;font-style:normal;width:11px!important;height:9px!important;margin:-4.5px 0 0 -5.5px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cg%20fill%3D%22%23fbf3dc%22%20stroke%3D%22%23c9a14e%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.4%22%20fill%3D%22%23c9a14e%22/%3E%3C/svg%3E")!important;animation:ftw 2.6s ease-in-out infinite}.feast .st svg{width:100%!important;height:100%!important;min-width:6px;display:block}
 
 
@@ -932,7 +932,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 <script>
 (() => {
   const R = (a, b) => a + Math.random() * (b - a);
-  const spot = e => { const side = Math.random() < .5; let x, y; if (side) { x = Math.random() < .5 ? R(4, 8) : R(92, 96); y = R(14, 86); } else { x = Math.random() < .5 ? R(8, 36) : R(64, 92); y = Math.random() < .5 ? R(8, 16) : R(88, 93); } e.style.left = x + '%'; e.style.top = y + '%'; e.style.right = 'auto'; e.style.bottom = 'auto'; };
+  const spot = e => { const side = Math.random() < .5; let x, y; if (side) { x = Math.random() < .5 ? R(29, 33) : R(93, 97); y = R(14, 55); } else { x = Math.random() < .5 ? R(32, 52) : R(74, 94); y = Math.random() < .5 ? R(8, 16) : R(88, 93); } e.style.left = x + '%'; e.style.top = y + '%'; e.style.right = 'auto'; e.style.bottom = 'auto'; };
   const setup = f => { if (f.dataset.r) return; f.dataset.r = 1; f.querySelectorAll('.fro').forEach(e => { spot(e); e.style.animationDuration = R(2.2, 3.6).toFixed(2) + 's'; e.style.animationDelay = (-R(0, 3)).toFixed(2) + 's'; e.addEventListener('animationiteration', () => spot(e)); }); };
   const mo = new MutationObserver(() => document.querySelectorAll('.feast').forEach(setup));
   mo.observe(document.body, {childList: true, subtree: true});
