@@ -89,18 +89,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.v-day) .intro,body:not(.v-day) .zad{display:none}
 .htop>div{text-align:center;display:flex;flex-direction:column;align-items:center}
 .htop{justify-content:center}
-.feast .fd{position:absolute;display:block;border-radius:50%;background:#ffe39a;box-shadow:0 0 4px 1px rgba(255,214,120,.9);quotes:none;animation:fdt 2.4s ease-in-out infinite;pointer-events:none}.feast .fd::before,.feast .fd::after{content:none}
-@keyframes fdt{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.feast .fd{animation:none;opacity:.7}}
-.feast{grid-column:1/-1;display:block;width:100%;box-sizing:border-box;position:relative;overflow:hidden;margin:12px 0 4px;padding:30px 14px 30px 30%;border-radius:22px;text-align:center;border:1.5px solid transparent;background:url("feast.jpg") left center/cover no-repeat padding-box,linear-gradient(135deg,#b8893a,#fff1c2 22%,#d6b06a 45%,#fbe7ad 62%,#b8893a 80%,#f6dc96) border-box;box-shadow:0 12px 28px -18px rgba(40,55,80,.6),0 0 10px -2px rgba(240,200,110,.55);color:#fbf6e8}
-.feast .fr{position:absolute;top:8px;left:65%;width:34px;height:29px;margin-left:-17px;filter:drop-shadow(0 1px 3px rgba(40,55,80,.5))}
-.feast small{display:block;margin-top:6px;font:600 12px "Readex Pro";letter-spacing:.5px;color:#f3d58e;text-shadow:0 1px 4px rgba(40,55,80,.6)}
-.feast b{display:block;margin:4px 0 0;font:700 clamp(18px,5vw,25px)/1.5 Amiri,serif;color:#fffaf0;text-shadow:0 2px 8px rgba(40,55,80,.55)}.feast strong{display:block;white-space:nowrap;margin:0 0 8px;font:700 clamp(12.5px,3.5vw,18px)/1.5 Amiri,serif;color:#fffaf0;text-shadow:0 2px 8px rgba(40,55,80,.55)}
-.feast span{display:block;white-space:nowrap;font-size:clamp(9.5px,2.7vw,12px);line-height:1.6;color:#f3ead2;text-shadow:0 1px 4px rgba(40,55,80,.6)}
-.feast .st svg{width:100%!important;height:100%!important;min-width:6px;display:block}
+.feast{grid-column:1/-1;display:block;width:100%;box-sizing:border-box;position:relative;overflow:hidden;margin:12px 0 4px;padding:30px 18px 30px;border-radius:22px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#fff8e6 0%,#f7ead0 55%,#efdcb4 100%);box-shadow:0 12px 28px -20px rgba(150,110,40,.5),inset 0 0 0 1px rgba(214,176,106,.55),inset 0 0 0 5px #fbf3dc,inset 0 0 0 5.6px rgba(201,161,78,.25);color:#5a4524}
+.feast .fr{position:absolute;top:8px;left:50%;width:34px;height:29px;margin-left:-17px}
+.feast small{display:block;margin-top:6px;font:600 12px "Readex Pro";letter-spacing:.5px;color:#a8843c}
+.feast b{display:block;margin:4px 0 0;font:700 clamp(20px,5.6vw,26px)/1.5 Amiri,serif;color:#4a6182}.feast strong{display:block;margin:0 0 8px;font:700 clamp(15px,4.2vw,19px)/1.5 Amiri,serif;color:#4a6182}
+.feast span{display:block;font-size:12.5px;color:#7a6440}
+.feast .fro{display:block;padding:0;position:absolute;z-index:1;border:0;border-radius:0;font-style:normal;width:11px!important;height:9px!important;margin:-4.5px 0 0 -5.5px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cg%20fill%3D%22%23fbf3dc%22%20stroke%3D%22%23c9a14e%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.4%22%20fill%3D%22%23c9a14e%22/%3E%3C/svg%3E")!important;animation:ftw 2.6s ease-in-out infinite}.feast .st svg{width:100%!important;height:100%!important;min-width:6px;display:block}
 
 
-@media (prefers-reduced-motion:reduce){}
+@keyframes ftw{0%,100%{opacity:.45;transform:scale(.8);filter:none}50%{opacity:1;transform:scale(1.3);filter:brightness(1.15) drop-shadow(0 0 3px rgba(255,214,120,1)) drop-shadow(0 0 7px rgba(240,190,90,.8))}}
+@media (prefers-reduced-motion:reduce){.feast .fro{animation:none}}
 .zcard .zx{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:start;font-size:15px;line-height:1.8;color:var(--ink)}.zcard .zx p{margin:0}.zcard .zx ul{margin:6px 0;padding-inline-start:20px}.zcard .zx li{list-style:disc;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;margin:0!important;font-size:15px;line-height:1.8;color:var(--ink)}.zcard .zx ul{padding-inline-start:4px!important;list-style:none}.zcard .zx li{display:block!important;list-style:none}.zcard .zx li::before{content:"•";color:#c9a96a;font-weight:700;margin-inline-end:8px}.zcard .zx .ze{font-weight:600;color:var(--deep);margin-top:6px}
 .vc{margin:14px 0 4px;text-align:center;font-size:10px;color:var(--cream);opacity:.55;letter-spacing:.2px}
 .ck.part{background-image:none!important}
@@ -513,7 +511,7 @@ function evDay(ev) {
   if (ev.night) return {d:ev.night - 1, lab:'ليلة ' + ar(ev.night) + ' رجب', eve:true};
   return {d:ev.day, lab:'يوم ' + ar(ev.day) + ' رجب'};
 }
-const FEAST = `<div class="feast" role="note"><q class="fd" style="left:67.8%;top:95.2%;width:2.5px;height:2.5px;animation-duration:2.44s;animation-delay:-1.52s"></q><q class="fd" style="left:64.8%;top:12.8%;width:3px;height:3px;animation-duration:3.03s;animation-delay:-0.28s"></q><q class="fd" style="left:66.5%;top:16.5%;width:3.5px;height:3.5px;animation-duration:2.74s;animation-delay:-1.79s"></q><q class="fd" style="left:95.8%;top:30.1%;width:2px;height:2px;animation-duration:1.63s;animation-delay:-1.59s"></q><q class="fd" style="left:88.3%;top:12.4%;width:2.5px;height:2.5px;animation-duration:3.00s;animation-delay:-0.98s"></q><q class="fd" style="left:73.0%;top:91.0%;width:3px;height:3px;animation-duration:2.79s;animation-delay:-1.37s"></q><q class="fd" style="left:67.3%;top:95.3%;width:2.5px;height:2.5px;animation-duration:1.75s;animation-delay:-0.76s"></q><q class="fd" style="left:33.9%;top:91.6%;width:3px;height:3px;animation-duration:1.79s;animation-delay:-0.32s"></q><q class="fd" style="left:93.3%;top:15.9%;width:2px;height:2px;animation-duration:1.60s;animation-delay:-0.63s"></q><q class="fd" style="left:94.7%;top:90.0%;width:3px;height:3px;animation-duration:1.73s;animation-delay:-1.89s"></q><q class="fd" style="left:51.9%;top:4.2%;width:2.5px;height:2.5px;animation-duration:2.34s;animation-delay:-2.77s"></q><q class="fd" style="left:38.5%;top:4.8%;width:2.5px;height:2.5px;animation-duration:3.03s;animation-delay:-0.53s"></q><q class="fd" style="left:44.2%;top:93.3%;width:2px;height:2px;animation-duration:1.84s;animation-delay:-1.93s"></q><q class="fd" style="left:95.4%;top:4.0%;width:3px;height:3px;animation-duration:3.16s;animation-delay:-2.92s"></q><q class="fd" style="left:30.7%;top:83.7%;width:2px;height:2px;animation-duration:2.68s;animation-delay:-1.73s"></q><q class="fd" style="left:31.0%;top:69.5%;width:2px;height:2px;animation-duration:2.19s;animation-delay:-0.89s"></q><svg class="fr" viewBox="-3 -1 54 46" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(-56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36)"/></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg><small>ليلة بُشرى وسرور</small><b>ولادة أمير المؤمنين</b><strong>عليّ بن أبي طالب (عليه السلام)</strong><span>ليلة ١٣ رجب</span><span>وُلد في جوف الكعبة المشرّفة</span></div>`;
+const FEAST = `<div class="feast" role="note"><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><svg class="fr" viewBox="-3 -1 54 46" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(-56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36)"/></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg><small>ليلة بُشرى وسرور</small><b>ولادة أمير المؤمنين</b><strong>عليّ بن أبي طالب (عليه السلام)</strong><span>ليلة ١٣ رجب</span><span>وُلد في جوف الكعبة المشرّفة</span></div>`;
 function alertsFor(d) {
   const out = [];
   const ff = firstFri(); if (ff === 1 && d === 1) out.push({t:'ليلة الرغائب: ليلة الجمعة ١ رجب', s:'مساء ' + wName(0) + ' ' + gName(0) + ' — بين العشاءين', ev:'rg'});
@@ -929,6 +927,16 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     if (mode === 'hit') try { localStorage.setItem(K, key); } catch (e) {}
     el.textContent = ar(j.value); el.hidden = false;
   }).catch(() => {}), 2500);
+})();
+</script>
+<script>
+(() => {
+  const R = (a, b) => a + Math.random() * (b - a);
+  const spot = e => { const side = Math.random() < .5; let x, y; if (side) { x = Math.random() < .5 ? R(4, 8) : R(92, 96); y = R(14, 86); } else { x = Math.random() < .5 ? R(8, 36) : R(64, 92); y = Math.random() < .5 ? R(8, 16) : R(88, 93); } e.style.left = x + '%'; e.style.top = y + '%'; e.style.right = 'auto'; e.style.bottom = 'auto'; };
+  const setup = f => { if (f.dataset.r) return; f.dataset.r = 1; f.querySelectorAll('.fro').forEach(e => { spot(e); e.style.animationDuration = R(2.2, 3.6).toFixed(2) + 's'; e.style.animationDelay = (-R(0, 3)).toFixed(2) + 's'; e.addEventListener('animationiteration', () => spot(e)); }); };
+  const mo = new MutationObserver(() => document.querySelectorAll('.feast').forEach(setup));
+  mo.observe(document.body, {childList: true, subtree: true});
+  document.querySelectorAll('.feast').forEach(setup);
 })();
 </script>
 </body>
