@@ -516,7 +516,7 @@ function evDay(ev) {
   if (ev.night) return {d:ev.night - 1, lab:'ليلة ' + ar(ev.night) + ' رجب', eve:true};
   return {d:ev.day, lab:'يوم ' + ar(ev.day) + ' رجب'};
 }
-const FEAST = `<div class="feast" role="note"><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><svg class="fr" viewBox="-3 -1 54 46" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(-56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36) rotate(56)"/><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z" transform="translate(24,36)"/></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg><small>ليلة بُشرى وسرور</small><b>ولادة أمير المؤمنين</b><strong>عليّ بن أبي طالب (عليه السلام)</strong><span>ليلة ١٣ رجب</span><span>وُلد في جوف الكعبة المشرّفة</span><button class="fsnd" type="button" aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M8 5.5v13M16 5.5v13"/></svg><span>استمع</span></button></div>`;
+const FEAST = `<div class="feast" role="note"><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><em class="fro"></em><svg class="fr fbl" viewBox="-6 -4 60 50" aria-hidden="true"><g fill="#fbf3dc" stroke="#c9a14e" stroke-width="2.4" stroke-linejoin="round"><g transform="translate(24,36)"><g class="pL"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g><g transform="translate(24,36)"><g class="pR"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g><g transform="translate(24,36)"><g class="pC"><path d="M0,0 C8.5,-7 9,-20 0,-30 C-9,-20 -8.5,-7 0,0Z"/></g></g></g><circle cx="24" cy="38" r="3.2" fill="#c9a14e"/></svg><small>ليلة بُشرى وسرور</small><b>ولادة أمير المؤمنين</b><strong>عليّ بن أبي طالب (عليه السلام)</strong><span>ليلة ١٣ رجب</span><span>وُلد في جوف الكعبة المشرّفة</span><button class="fsnd" type="button" aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M8 5.5v13M16 5.5v13"/></svg><span>استمع</span></button></div>`;
 function alertsFor(d) {
   const out = [];
   const ff = firstFri(); if (ff === 1 && d === 1) out.push({t:'ليلة الرغائب: ليلة الجمعة ١ رجب', s:'مساء ' + wName(0) + ' ' + gName(0) + ' — بين العشاءين', ev:'rg'});
@@ -762,13 +762,14 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
 <style>
 #fpop .ib2.feast{margin:0;max-width:340px;padding:34px 16px 20px;border-radius:26px;animation:instu .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 60px -20px rgba(20,30,50,.6),inset 0 0 0 1px rgba(214,176,106,.55),inset 0 0 0 5px #fbf3dc,inset 0 0 0 5.6px rgba(201,161,78,.25)}
 #fpop .x{background:rgba(201,161,78,.16);color:#8a6a2c;z-index:2}
-#fpop .fr{top:6px;width:42px;height:35px;margin-left:-21px;animation:fbg 3.2s ease-in-out infinite}
-#fpop .pL{transform:rotate(-56deg);animation:fbL 3.2s ease-in-out infinite}#fpop .pR{transform:rotate(56deg);animation:fbR 3.2s ease-in-out infinite}#fpop .pC{animation:fbC 3.2s ease-in-out infinite}
+#fpop .fr{top:6px;width:42px;height:35px;margin-left:-21px}
+.feast .fbl{animation:fbg 3.2s ease-in-out infinite}.feast>.fbl{top:4px;width:40px;height:34px;margin-left:-20px}
+.fbl .pL{transform:rotate(-56deg);animation:fbL 3.2s ease-in-out infinite}.fbl .pR{transform:rotate(56deg);animation:fbR 3.2s ease-in-out infinite}.fbl .pC{animation:fbC 3.2s ease-in-out infinite}
 @keyframes fbL{0%,100%{transform:rotate(-14deg) scale(.9)}50%{transform:rotate(-60deg)}}
 @keyframes fbR{0%,100%{transform:rotate(14deg) scale(.9)}50%{transform:rotate(60deg)}}
 @keyframes fbC{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
 @keyframes fbg{0%,100%{filter:none}50%{filter:brightness(1.12) drop-shadow(0 0 3px rgba(255,214,120,1)) drop-shadow(0 0 8px rgba(240,190,90,.8))}}
-@media (prefers-reduced-motion:reduce){#fpop .fr,#fpop .pL,#fpop .pR,#fpop .pC{animation:none}}
+@media (prefers-reduced-motion:reduce){.fbl,.fbl .pL,.fbl .pR,.fbl .pC{animation:none}}
 #fpop .fh{margin:2px 0 0;font:700 clamp(19px,5.4vw,23px)/1.5 Amiri,serif;color:#4a6182}
 #fpop .fdv{display:block;width:64%;height:1px;margin:10px auto 12px;background:linear-gradient(90deg,transparent,rgba(201,161,78,.7),transparent)}
 #fpop .fq{position:relative;z-index:2;max-height:52vh;overflow:auto;padding:0 4px}
