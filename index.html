@@ -233,6 +233,14 @@ body:not(.v-day) .aud{display:none}
 .dbtn .bx svg{width:10px;height:10px;opacity:0}
 @media(max-width:600px){.ib .ck{width:36px;height:36px}.ib{gap:8px;padding:8px 8px}.it>.dbtn{margin-inline-start:52px}}
 .dbtn:active{transform:scale(.98)}
+.it.spc{position:relative;margin:6px 0;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,#fff8e6 0%,#f7ead0 60%,#efdcb4 100%);box-shadow:0 10px 24px -18px rgba(150,110,40,.55),inset 0 0 0 1px rgba(214,176,106,.6),inset 0 0 0 4px #fbf3dc,inset 0 0 0 4.6px rgba(201,161,78,.3)}
+.it.spc .ib b{color:#4a6182}
+.it.spc .ib small{color:#8a6f45}
+.it.spc .num{color:#c9a14e}
+.it.spc .spt{display:inline-block;margin-inline-start:7px;padding:1px 8px;border-radius:99px;font:600 10px/1.7 "Readex Pro",sans-serif;font-style:normal;color:#a8843c;background:rgba(201,161,78,.14);border:1px solid rgba(201,161,78,.45);vertical-align:2px;white-space:nowrap;animation:spg 2.8s ease-in-out infinite}
+@keyframes spg{50%{box-shadow:0 0 0 3px rgba(240,200,110,.18),0 0 10px rgba(240,190,90,.45)}}
+.it.spc>.dbtn{border-color:#c9a14e;color:#8a6a2c;background:#fffaf0}.it.spc>.dbtn .bx{border-color:#c9a14e}
+.it.spc.done>.dbtn{background:#4a6182;border-color:#4a6182;color:#fbf3dc}
 .dbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .dbtn{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:72px;min-width:72px;max-width:72px;height:28px;min-height:28px;max-height:28px;align-self:start;line-height:1;overflow:hidden;flex:none;grid-column:1}
 .done>.dbtn,.done>.dbtn[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--paper);height:28px;max-height:28px;width:72px}
@@ -552,7 +560,7 @@ function partsLabel(it, d) {
   return it.parts.map(p => { const v = (S.d[d] || {})[it.id + '.' + p.k]; return p.c ? `${p.l} ${ar(v || 0)}/${ar(p.c)}` : (v ? '✓ ' : '') + p.l; }).join(' · ');
 }
 function renderList() {
-  $('#dayList').innerHTML = R.daily.map(it => { const f = itemFrac(it, sel); return `<div class="it${f >= 1 ? ' done' : ''}"><button class="ib" data-it="${it.id}">${ckHTML(f)}<span><b><span class="num">${it.n}</span>${esc(it.t)}</b><small>${esc(it.parts.length > 1 || it.parts[0].c ? partsLabel(it, sel) : it.s)}</small></span></button><button class="dbtn" data-qk="${it.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(it.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
+  $('#dayList').innerHTML = R.daily.map(it => { const f = itemFrac(it, sel); const sp = it.id === 'za' && sel === 13; return `<div class="it${f >= 1 ? ' done' : ''}${sp ? ' spc' : ''}"><button class="ib" data-it="${it.id}">${ckHTML(f)}<span><b><span class="num">${it.n}</span>${esc(it.t)}${sp ? '<i class="spt">نور يوم الميلاد</i>' : ''}</b><small>${esc(it.parts.length > 1 || it.parts[0].c ? partsLabel(it, sel) : it.s)}</small></span></button><button class="dbtn" data-qk="${it.id}" aria-pressed="${f >= 1}" aria-label="أتممت العمل: ${esc(it.t)}">${DBX(f >= 1)}</button></div>`; }).join('');
   $('#dCount').textContent = ar(R.daily.filter(it => itemDone(it, sel)).length) + ' / ' + ar(R.daily.length);
   const fr = wd(sel) === 5;
   $('#friBox').innerHTML = fr ? `<div class="sec" style="margin-top:20px"><h3>عمل يوم الجمعة</h3><span>${ar(sel)} رجب</span></div><div class="list"><div class="it${S.fr[sel] ? ' done' : ''}"><button class="ib" data-fr="1">${ckHTML(S.fr[sel] ? 1 : 0)}<span><b><span class="num">١٤</span>صلاة يوم الجمعة</b><small>${esc(R.friday.s)}</small></span></button><button class="dbtn" data-qf="1" aria-pressed="${!!S.fr[sel]}">${DBX(!!S.fr[sel])}</button></div></div>` : '';
