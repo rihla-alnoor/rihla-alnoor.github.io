@@ -807,7 +807,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     ['play', 'pause', 'ended'].forEach(e => a.addEventListener(e, sync));
     document.addEventListener('click', e => { const b = e.target.closest('.feast .fsnd'); if (!b || b.closest('#fpop')) return; e.stopPropagation(); if (a.paused) { if (a.ended) a.currentTime = 0; a.volume = 1; const m = document.getElementById('aud'); if (m && !m.paused) m.pause(); a.play().catch(() => {}); } else a.pause(); });
     new MutationObserver(sync).observe(document.body, {childList: true, subtree: true}); }
-  const END = Date.parse('2026-12-23T17:00:00+03:00');
+  const END = Date.parse('2026-12-24T00:00:00+03:00');
   const el = document.getElementById('fpop'); if (!el || Date.now() >= END) return;
   const P = 'عن النبي الأكرم (صلّى الله عليه وآله)', S = 'عن الإمام جعفر الصادق (عليه السلام)', B = 'بحار الأنوار';
   const N = [
