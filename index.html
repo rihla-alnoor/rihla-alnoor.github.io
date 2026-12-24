@@ -906,7 +906,7 @@ try { if ('serviceWorker' in navigator && location.protocol === 'https:' && wind
     ['play', 'pause', 'ended'].forEach(e => a.addEventListener(e, sync));
     document.addEventListener('click', e => { const b = e.target.closest('.grief .gsnd'); if (!b) return; e.stopPropagation(); if (a.paused) { if (a.ended) a.currentTime = 0; a.volume = 1; ['aud', 'fpA'].forEach(id => { const m = document.getElementById(id); if (m && !m.paused) m.pause(); }); a.play().catch(() => {}); } else a.pause(); });
     new MutationObserver(() => { const on = !a.paused; document.querySelectorAll('.grief .gsnd').forEach(b => { if (b.classList.contains('on') !== on) b.classList.toggle('on', on); }); }).observe(document.getElementById('alerts') || document.body, {childList: true}); }
-  const END = Date.parse('2026-12-26T00:00:00+03:00');
+  const END = Date.parse('2026-12-25T17:00:00+03:00');
   const el = document.getElementById('gpop'); if (!el || Date.now() >= END || window.__fpOn) return;
   const K = 'الشيخ الوحيد الخراساني (قدّس سرّه)';
   const N = [
