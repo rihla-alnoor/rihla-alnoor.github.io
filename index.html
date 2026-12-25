@@ -449,6 +449,15 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .steps .ck{width:32px;height:32px}
 .steps .ck svg{display:none}
 .steps button.done .ck{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%280%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.2%22%20fill%3D%22%234a6182%22/%3E%3Cpath%20d%3D%22M24%2C33%20C27%2C27%2027%2C19%2024%2C13%20C21%2C19%2021%2C27%2024%2C33Z%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E")}
+.steps .srow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;min-height:56px}
+.steps .srow>button{background:none;border:0;border-radius:16px;min-height:54px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:auto}
+.steps .srow .sck{padding-inline-end:0}
+.steps .srow .sx{justify-content:space-between;text-align:start;font-size:15px;line-height:1.6;width:100%}
+.steps .chev{flex:none;width:9px;height:9px;border-inline-start:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(-45deg);transition:transform .25s;margin-inline-end:4px}
+.steps .sopen .chev{transform:rotate(45deg)}
+.steps .sopen .srow{border-color:var(--sky)}
+.steps .sc{padding:10px 2px 4px}
+.steps .sc .dbox:last-child{margin-bottom:0}
 .steps .plain{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:15px}
 .pf{border-top:1px solid var(--line);background:var(--soft);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ctr{flex:1 1 220px;display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
@@ -477,7 +486,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 
 <div id="toast" style="position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60"></div>
 
-<script src="data.js?v=112"></script>
+<script src="data.js?v=113"></script>
 <script>
 {
 const R = window.RAJAB;
@@ -659,13 +668,16 @@ function openEv(id) {
   $('#shT').textContent = ev.t;
   let h = ev.intro ? `<p class="src">${esc(ev.intro)}</p>` : '';
   h += `<ul class="steps" id="evSteps"></ul>`;
-  if (ev.txt) h += textBlocks(ev.txt);
+  stOpen = new Set(); const grp = ev.txt && ev.txt.some(b => b.st != null);
+  if (ev.txt) h += textBlocks(grp ? ev.txt.filter(b => b.st == null) : ev.txt);
   if (ev.end) h += `<p class="aft">${esc(ev.end)}</p>`;
-  if (ev.link) h += `<button class="btn pri" data-ev="${ev.link}" style="width:100%;margin:4px 0 12px">افتح دعاء أمّ داود</button>`;
+  if (ev.link && !(grp && ev.linkSt != null)) h += `<button class="btn pri" data-ev="${ev.link}" style="width:100%;margin:4px 0 12px">افتح دعاء أمّ داود</button>`;
   $('#shB').innerHTML = h; stepsEv();
   $('#shF').innerHTML = `<button class="chk" id="evAll">تعليم الكلّ</button>`; show();
 }
-function stepsEv() { const a = S.sp[cur.ev.id] || {}; $('#evSteps').innerHTML = cur.ev.steps.map((s, i) => `<li><button class="${a[i] ? 'done' : ''}" data-st="${i}"><span class="ck">${TICK.replace('class="tick"', '')}</span><span>${esc(s)}</span></button></li>`).join(''); }
+let stOpen = new Set();
+function stContent(ev, i) { const bl = (ev.txt || []).filter(b => b.st === i); let h = bl.length ? textBlocks(bl) : ''; if (ev.link && ev.linkSt === i) h += `<button class="btn pri" data-ev="${ev.link}" style="width:100%;margin:4px 0 4px">افتح دعاء أمّ داود</button>`; return h; }
+function stepsEv() { const ev = cur.ev, a = S.sp[ev.id] || {}; $('#evSteps').innerHTML = ev.steps.map((s, i) => { const c = stContent(ev, i); if (!c) return `<li><button class="${a[i] ? 'done' : ''}" data-st="${i}"><span class="ck">${TICK.replace('class="tick"', '')}</span><span>${esc(s)}</span></button></li>`; const o = stOpen.has(i); return `<li class="hasc${o ? ' sopen' : ''}"><div class="srow${a[i] ? ' done' : ''}"><button class="sck${a[i] ? ' done' : ''}" data-st="${i}" aria-label="أتممت: ${esc(s)}"><span class="ck">${TICK.replace('class="tick"', '')}</span></button><button class="sx" data-sx="${i}" aria-expanded="${o}"><span>${esc(s)}</span><i class="chev"></i></button></div><div class="sc"${o ? '' : ' hidden'}>${c}</div></li>`; }).join(''); }
 let lastFocus = null;
 function show() { lastFocus = document.activeElement; $('#sheet').classList.add('on'); document.body.style.overflow = 'hidden'; $('#shB').scrollTop = 0; $('#shX').focus({preventScroll:true}); }
 function hide() { $('#sheet').classList.remove('on'); document.body.style.overflow = ''; cur = null; render(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
@@ -693,6 +705,7 @@ document.addEventListener('click', e => {
   if (b.dataset.dec) { const k = cur.it.id + '.' + b.dataset.dec; o[k] = Math.max(0, (o[k] || 0) - 1); save(); footItem(); return; }
   if (b.dataset.tg) { const k = cur.it.id + '.' + b.dataset.tg; o[k] = !o[k]; buzz(); save(); footItem(); if (itemDone(cur.it, sel)) toast('تمّ — تقبّل الله'); return; }
   if (b.dataset.fri) { const d = +b.dataset.fri; S.fr[d] = !S.fr[d]; buzz(); save(); footFri(); return; }
+  if (b.dataset.sx) { const i = +b.dataset.sx; stOpen.has(i) ? stOpen.delete(i) : stOpen.add(i); stepsEv(); if (stOpen.has(i)) { const li = $('#evSteps').children[i]; li && li.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
   if (b.dataset.st) { const a = S.sp[cur.ev.id] = S.sp[cur.ev.id] || {}; a[b.dataset.st] = !a[b.dataset.st]; buzz(); save(); stepsEv(); return; }
   if (b.id === 'evAll') { const a = S.sp[cur.ev.id] = {}; cur.ev.steps.forEach((_, i) => a[i] = true); save(); stepsEv(); toast('تمّ — تقبّل الله'); }
 });
