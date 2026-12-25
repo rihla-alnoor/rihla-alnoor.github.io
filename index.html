@@ -440,7 +440,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .dbox{position:relative;background:var(--soft);border-radius:20px;padding:18px 18px 16px;margin:0 0 12px;box-shadow:inset 0 0 0 5px var(--soft),inset 0 0 0 6px light-dark(rgba(125,142,166,.45),rgba(233,225,204,.2))}
 .dbox h5{margin:0 0 6px;font:600 14px "Readex Pro";color:var(--sky)}
 .dbox .cnt{display:inline-block;margin-top:6px;font:500 13px "Readex Pro";background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--deep)}
-.aft{color:var(--mute);font-size:14px;margin:-4px 0 12px}
+.aft{color:var(--mute);font-size:14px;margin:-4px 0 12px}.aft.pre{margin:0 0 12px;white-space:pre-line;line-height:1.9}
 .lead{position:relative;margin:6px 0 18px;padding:26px 18px 16px;border-radius:20px;background:linear-gradient(180deg,light-dark(#eef1f6,#22304a),var(--paper));border:1px solid light-dark(#cfd7e3,#3a4b66);text-align:center}
 .lead i{position:absolute;top:-14px;inset-inline:0;margin:auto;width:34px;height:28px;background:var(--paper) center/80% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-1%2054%2046%22%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%28-56%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%2856%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C0%20C8.5%2C-7%209%2C-20%200%2C-30%20C-9%2C-20%20-8.5%2C-7%200%2C0Z%22%20transform%3D%22translate%2824%2C36%29%20rotate%280%29%22%20fill%3D%22%234a6182%22%20stroke%3D%22%234a6182%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2238%22%20r%3D%223.2%22%20fill%3D%22%234a6182%22/%3E%3Cpath%20d%3D%22M24%2C33%20C27%2C27%2027%2C19%2024%2C13%20C21%2C19%2021%2C27%2024%2C33Z%22%20fill%3D%22%23f5f0e4%22/%3E%3C/svg%3E");border-radius:10px}
 .lead p{margin:0;font:400 calc(19px*var(--fs,1))/2 Amiri,serif;color:var(--deep)}
@@ -477,7 +477,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 
 <div id="toast" style="position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60"></div>
 
-<script src="data.js?v=109"></script>
+<script src="data.js?v=110"></script>
 <script>
 {
 const R = window.RAJAB;
@@ -609,7 +609,7 @@ function render() { const zb = $('#zadBtn'); if (zb) zb.classList.toggle('read',
 
 /* الورقة المنبثقة */
 let cur = null;
-function textBlocks(arr) { return arr.map(b => typeof b === 'string' ? `<div class="dbox"><div class="dua">${esc(b)}</div></div>` : `<div class="dbox">${b.h ? `<h5>${esc(b.h)}</h5>` : ''}<div class="dua">${esc(b.x)}</div></div>${b.after ? `<p class="aft">${esc(b.after)}</p>` : ''}`).join(''); }
+function textBlocks(arr) { return arr.map(b => typeof b === 'string' ? `<div class="dbox"><div class="dua">${esc(b)}</div></div>` : `${b.pre ? `<p class="aft pre">${esc(b.pre)}</p>` : ''}<div class="dbox">${b.h ? `<h5>${esc(b.h)}</h5>` : ''}<div class="dua">${esc(b.x)}</div></div>${b.after ? `<p class="aft">${esc(b.after)}</p>` : ''}`).join(''); }
 function openItem(id) {
   const it = R.daily.find(x => x.id === id); cur = {k:'it', it};
   $('#shTag').textContent = (sel === curDay ? 'اليوم · ' : '') + ar(sel) + ' رجب · ' + it.s;
